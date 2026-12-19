@@ -1,0 +1,2170 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="font-xl-mode">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>沖繩自駕隨身秘笈 & 命運大輪盤 (2027.01.23–28 13人三代同堂版)</title>
+  <!-- Tailwind CSS & FontAwesome (線上載入完整美觀樣式；亦保有離線基礎閱讀排版) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+
+    /* iPhone 11 大字體縮放模式 (預設特大字) */
+    html.font-normal-mode { font-size: 16px; }
+    html.font-xl-mode { font-size: 18.5px; }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      background-color: #f1f5f9;
+      color: #1e293b;
+      margin: 0;
+      padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
+      overflow-x: hidden;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .toast-enter {
+      transform: translateY(130px);
+      opacity: 0;
+      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+    .toast-show { transform: translateY(0); opacity: 1; }
+
+    .modal-backdrop {
+      background-color: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(5px);
+    }
+
+    .wheel-pointer {
+      width: 0; height: 0;
+      border-left: 15px solid transparent;
+      border-right: 15px solid transparent;
+      border-top: 28px solid #ef4444;
+      filter: drop-shadow(0 3px 4px rgba(0,0,0,0.35));
+    }
+
+    @keyframes focusPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0); }
+      35% { box-shadow: 0 0 0 6px rgba(14, 165, 233, 0.55); }
+    }
+    .card-highlight { animation: focusPulse 1.4s ease-in-out 2; border-color: #0284c7 !important; }
+
+    .safe-bottom-bar { padding-bottom: calc(0.65rem + env(safe-area-inset-bottom)); }
+  </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- 頂部固定導覽列 -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-sky-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3.5 pt-2.5 pb-2 space-y-2">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-sky-500 to-teal-400 flex items-center justify-center text-white shadow-md flex-shrink-0">
+            <i class="fa-solid fa-umbrella-beach text-lg"></i>
+          </div>
+          <div class="min-w-0">
+            <h1 class="font-black text-lg leading-tight text-slate-900 truncate">沖繩自駕秘笈</h1>
+            <p class="text-xs font-bold text-sky-600 truncate">2027.01.23–28｜2長輩+7大+4小</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 flex-shrink-0">
+          <button onclick="toggleFontSize()" id="font-toggle-btn" class="flex items-center gap-1 px-2.5 py-2 rounded-xl bg-sky-100 border border-sky-300 text-xs font-black text-sky-900 active:scale-95 transition">
+            <i class="fa-solid fa-text-height text-sky-600"></i>
+            <span id="font-toggle-label">特大字</span>
+          </button>
+          <button onclick="openBookmarksTab()" id="bookmark-filter-btn" class="flex items-center gap-1 px-2.5 py-2 rounded-xl border border-slate-200 bg-white text-sm font-bold text-slate-700 active:scale-95 transition" title="我的口袋名單">
+            <i class="fa-solid fa-heart text-rose-500"></i>
+            <span id="bookmark-badge" class="bg-rose-500 text-white text-xs min-w-[20px] h-5 px-1 rounded-full flex items-center justify-center font-black">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 主分頁切換 -->
+      <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-2xl">
+        <button onclick="switchMainTab('itinerary')" id="tab-btn-itinerary" class="py-2 px-1.5 rounded-xl text-sm font-black transition bg-sky-600 text-white shadow-sm">
+          📅 6天行程
+        </button>
+        <button onclick="switchMainTab('explore')" id="tab-btn-explore" class="py-2 px-1.5 rounded-xl text-sm font-black transition text-slate-600">
+          🗺️ 景點(55)
+        </button>
+        <button onclick="switchMainTab('tax')" id="tab-btn-tax" class="py-2 px-1.5 rounded-xl text-sm font-black transition text-slate-600">
+          💴 退稅現金
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-3.5 py-4 w-full flex-grow space-y-5">
+
+    <!-- ============================================================
+         分頁 1：2027/01/23(六) ~ 01/28(四) 專屬 6 天 5 夜行程
+         ============================================================ -->
+    <div id="view-itinerary" class="space-y-5">
+
+      <!-- 13 人（2 長輩＋4 小孩）節奏體檢總評卡 -->
+      <section class="bg-gradient-to-br from-indigo-700 via-sky-700 to-teal-600 rounded-3xl p-4 text-white shadow-md space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <div class="space-y-0.5">
+            <div class="inline-flex items-center gap-1 bg-white/20 px-2.5 py-0.5 rounded-full text-xs font-black">
+              👴👶 13人三代同堂節奏體檢
+            </div>
+            <h2 class="text-lg font-black leading-snug">原排行程偏匆忙！已幫您標好必去＆刪減</h2>
+          </div>
+          <button onclick="togglePaceBox()" id="pace-toggle-btn" class="px-3 py-1.5 bg-white/25 rounded-xl text-xs font-black flex-shrink-0 active:scale-95">
+            收合 ▲
+          </button>
+        </div>
+
+        <div id="pace-details" class="bg-black/20 rounded-2xl p-3.5 text-sm leading-relaxed space-y-2 font-medium">
+          <p>⏱️ <strong>13 人（2–3 台車）的隱藏時間：</strong>每次上下車、找車位、全員上廁所與點餐，比 4 人小家庭多花 <strong>20–30 分鐘</strong>！一天排 <strong>2～3 個主景點</strong> 才會玩得開心不吵架。</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-xs font-black pt-1">
+            <div class="bg-emerald-500/30 border border-emerald-200/40 rounded-xl px-2.5 py-1.5">D1 🟢 晚班機重休息</div>
+            <div class="bg-rose-500/40 border border-rose-200/50 rounded-xl px-2.5 py-1.5">D2 🔴 最趕！必瘦身</div>
+            <div class="bg-amber-500/40 border border-amber-200/50 rounded-xl px-2.5 py-1.5">D3 🟡 微趕・刪小點</div>
+            <div class="bg-amber-500/40 border border-amber-200/50 rounded-xl px-2.5 py-1.5">D4 🟡 跳過漢堡最順</div>
+            <div class="bg-emerald-500/30 border border-emerald-200/40 rounded-xl px-2.5 py-1.5">D5 🟢 優化後最舒服</div>
+            <div class="bg-amber-500/40 border border-amber-200/50 rounded-xl px-2.5 py-1.5">D6 🟡 退現金必提早</div>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-1 text-xs font-black">
+            <span class="bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded-lg">🌟 必去推薦</span>
+            <span class="bg-amber-100 text-amber-900 px-2 py-0.5 rounded-lg">⏳ 需排隊/抽號</span>
+            <span class="bg-orange-100 text-orange-900 px-2 py-0.5 rounded-lg">⚠️ 長輩/幼童注意</span>
+            <span class="bg-rose-100 text-rose-900 px-2 py-0.5 rounded-lg">✂️ 建議刪減/分流</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PDF 健檢抓雷總結卡片 (預設收合，不佔手機版面) -->
+      <section class="bg-gradient-to-br from-rose-600 via-rose-500 to-amber-500 rounded-3xl p-4 text-white shadow-md space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-black leading-snug">🚨 去趣 PDF 8 大公休/時間雷點總整理</h2>
+            <p class="text-xs text-white/90 font-bold">點展開查看鳥玉打烊、週一/週四公休與停車限高</p>
+          </div>
+          <button onclick="toggleAuditBox()" id="audit-toggle-btn" class="px-3 py-1.5 bg-white/25 rounded-xl text-xs font-black flex-shrink-0 active:scale-95">
+            展開 ▼
+          </button>
+        </div>
+
+        <div id="audit-details" class="hidden bg-black/20 rounded-2xl p-3.5 text-sm leading-relaxed space-y-1.5 font-medium">
+          <p>🚨 <strong>D1 鳥玉泉崎店打烊</strong>：原排 22:02 到，實際只開到 <strong>22:00</strong> → 改超商宵夜或 D6 午餐！</p>
+          <p>🚨 <strong>D2 摸黑進古宇利太晚</strong>：原排 10 站、21:00 才抵 Villa → 精簡動線，<strong>16:00 先抽美浜壽司</strong>，19:30 前入住！</p>
+          <p>🚨 <strong>D3 古宇利海洋塔還沒開</strong>：原排 09:04，實際 <strong>10:00 開門</strong>；美麗海水族館拉長至 3h！</p>
+          <p>🚨 <strong>D3 兩間名店「週一公休」</strong>：<strong>名護炸雞 カリッジ</strong> 與 <strong>PANCHORI-NA 麵包店</strong> 1/25(一) 皆休！</p>
+          <p>🚨 <strong>D4 停車限高</strong>：<strong>Resol Trinity 機械車位限高 1.5m</strong>，休旅車必停平面！</p>
+          <p>🚨 <strong>D5 吃一蘭大回頭路</strong>：重排為南城→豐崎→瀨長島，晚上步行去國際通分流吃飯！</p>
+          <p>🚨 <strong>D5 好市多 10:00 才開</strong>：且日本 Costco <strong>只收 Mastercard 或現金</strong>（不收 VISA/JCB）。</p>
+          <p>🚨 <strong>D6 琉家拉麵「週三四公休」＋退稅時間緊</strong>：想吃琉家改 D4(二) 晚；建議提早 15:30 還車！</p>
+        </div>
+      </section>
+
+      <!-- 3 間確認住宿飯店 -->
+      <section class="space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-lg font-black text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-bed text-sky-600"></i>
+            <span>已確認 3 間住宿飯店</span>
+          </h2>
+          <span class="text-xs font-black bg-sky-100 text-sky-800 px-2.5 py-1 rounded-full">共 5 晚</span>
+        </div>
+        <div id="my-hotels-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- 重要接駁 & 租車資訊小卡 -->
+      <section class="bg-white rounded-3xl p-4 border border-slate-200 shadow-sm space-y-3">
+        <h3 class="text-base font-black text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-car-side text-teal-600"></i>
+          <span>接駁＆租車重要聯絡資訊（一鍵複製）</span>
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+          <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200 space-y-1.5">
+            <div class="font-black text-slate-900">🚕 台灣端：東港計程車接駁</div>
+            <p class="text-slate-600">1/23(六) 17:15 接駁 → 高雄小港機場</p>
+            <p class="font-bold text-slate-800">聯絡人：洪先生（LINE ID 同電話）</p>
+            <div class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-slate-200">
+              <span class="font-mono font-black text-base text-slate-900">0971123303</span>
+              <div class="flex gap-1.5">
+                <a href="tel:0971123303" class="px-2.5 py-1 bg-emerald-600 text-white rounded-lg text-xs font-black">撥號</a>
+                <button onclick="copyToClipboard('0971123303', '洪先生電話/LINE')" class="px-2.5 py-1 bg-sky-600 text-white rounded-lg text-xs font-black">複製</button>
+              </div>
+            </div>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200 space-y-1.5">
+            <div class="font-black text-slate-900">🚙 沖繩自駕：OTS 臨空豐崎營業所</div>
+            <p class="text-slate-600">取車：<strong>1/24(日) 09:00</strong>｜還車：<strong>1/28(四) 17:00 截止</strong></p>
+            <p class="text-xs text-rose-700 font-bold">📍 豐見城市豐崎 3-37（營業時間 08:00–19:00）</p>
+            <div class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-slate-200">
+              <span class="font-mono font-black text-sm text-slate-900">TEL: 098-856-8877</span>
+              <button onclick="copyToClipboard('0988568877', 'OTS電話')" class="px-2.5 py-1 bg-sky-600 text-white rounded-lg text-xs font-black">複製</button>
+            </div>
+            <div class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-slate-200">
+              <span class="font-mono font-black text-sm text-slate-900">MC: 232 543 441*37</span>
+              <button onclick="copyToClipboard('232 543 441*37', 'OTS MapCode')" class="px-2.5 py-1 bg-indigo-600 text-white rounded-lg text-xs font-black">複製</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 天數快速切換條 + 精簡必去切換 -->
+      <section class="bg-white rounded-3xl p-3.5 border border-slate-200 shadow-sm space-y-2.5">
+        <div class="flex items-center justify-between gap-2 px-1">
+          <span class="text-sm font-black text-slate-700">快速切換天數</span>
+          <button onclick="toggleMustOnly()" id="must-only-btn" class="px-3 py-1 rounded-xl text-xs font-black bg-emerald-50 text-emerald-800 border border-emerald-300 active:scale-95">
+            🌟 顯示全部站點
+          </button>
+        </div>
+        <div id="day-filter-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      </section>
+
+      <!-- 每日推薦路線卡片容器 -->
+      <div id="itinerary-container" class="space-y-5"></div>
+    </div>
+
+    <!-- ============================================================
+         分頁 2：沖繩 55 處離線景點 / 美食 / 購物 & 住宿測距
+         ============================================================ -->
+    <div id="view-explore" class="hidden space-y-5">
+
+      <!-- 住宿基準點測距卡 -->
+      <section class="bg-gradient-to-br from-sky-600 via-sky-500 to-teal-500 rounded-3xl p-4 text-white shadow-lg space-y-3">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-1.5 bg-white/20 px-3 py-0.5 rounded-full text-xs font-black">
+            <i class="fa-solid fa-location-crosshairs"></i> 住宿測距基準點（直線距離）
+          </div>
+          <h2 class="text-lg font-black">一鍵切換您住的飯店，秒算全島距離</h2>
+          <div id="hotel-quick-chips" class="flex flex-wrap gap-1.5 pt-1"></div>
+        </div>
+
+        <div class="bg-white p-3.5 rounded-2xl text-slate-800 shadow-md space-y-2.5">
+          <div class="flex justify-between items-center">
+            <span class="text-sm font-bold text-slate-500">目前測距住所</span>
+            <button onclick="openCustomHotelModal()" class="text-sky-700 text-sm font-black flex items-center gap-1 py-1 px-2.5 rounded-xl bg-sky-50 border border-sky-200 active:scale-95">
+              <i class="fa-solid fa-plus"></i> 自訂座標
+            </button>
+          </div>
+          <select id="hotel-selector" onchange="switchHotel(this.value)" class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl px-3 py-2.5 text-base font-bold text-slate-800 focus:outline-none focus:border-sky-500"></select>
+          <div class="flex items-center justify-between text-xs text-slate-600 pt-1 border-t border-slate-100">
+            <span id="hotel-area-display" class="font-bold text-sky-700"></span>
+            <span id="hotel-coords-display" class="font-mono text-slate-500"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 搜尋、排序、分類、主題與分區篩選 -->
+      <section class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200 space-y-3.5">
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+          <input type="text" id="search-input" oninput="handleSearch(this.value)" placeholder="搜尋店名、賞櫻、好市多、豬排、運動..." class="w-full pl-10 pr-10 py-3 bg-slate-50 rounded-2xl border-2 border-slate-200 text-base font-medium focus:outline-none focus:border-sky-500" />
+          <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <select id="sort-selector" onchange="handleSortChange(this.value)" class="w-full bg-slate-50 border-2 border-slate-200 rounded-2xl px-3 py-2.5 text-sm font-bold text-slate-700 focus:outline-none focus:border-sky-500">
+            <option value="distance_asc">距離：由近到遠 🚗</option>
+            <option value="rating_desc">評分：由高到低 ⭐</option>
+            <option value="review_desc">人氣：評論最多 🔥</option>
+          </select>
+          <button onclick="openWheelWithCurrentList()" class="py-2.5 px-3 bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-2xl font-black text-sm flex items-center justify-center gap-1.5 shadow-sm active:scale-95">
+            <i class="fa-solid fa-dice"></i> 用此清單抽輪盤
+          </button>
+        </div>
+
+        <!-- 類別按鈕 -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-100">
+          <button onclick="setCategoryFilter('all')" data-cat="all" class="category-pill px-3 py-2.5 rounded-2xl text-sm font-black bg-sky-600 text-white shadow-sm">全部 (55)</button>
+          <button onclick="setCategoryFilter('spot')" data-cat="spot" class="category-pill px-3 py-2.5 rounded-2xl text-sm font-bold bg-slate-100 text-slate-700">📸 景點 (18)</button>
+          <button onclick="setCategoryFilter('food')" data-cat="food" class="category-pill px-3 py-2.5 rounded-2xl text-sm font-bold bg-slate-100 text-slate-700">🍜 餐廳 (24)</button>
+          <button onclick="setCategoryFilter('shop')" data-cat="shop" class="category-pill px-3 py-2.5 rounded-2xl text-sm font-bold bg-slate-100 text-slate-700">🛍️ 購物 (13)</button>
+        </div>
+
+        <!-- 主題一鍵快篩 -->
+        <div class="space-y-1.5 pt-2 border-t border-slate-100">
+          <div class="text-xs font-black text-slate-500">主題一鍵快篩</div>
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <button onclick="toggleTopicTag('PDF行程')" data-topic="PDF行程" class="topic-pill flex-shrink-0 px-3 py-2 rounded-xl text-xs font-black bg-sky-50 text-sky-800 border border-sky-200">📄 去趣PDF清單</button>
+            <button onclick="toggleTopicTag('賞櫻')" data-topic="賞櫻" class="topic-pill flex-shrink-0 px-3 py-2 rounded-xl text-xs font-black bg-pink-50 text-pink-700 border border-pink-200">🌸 1月賞櫻</button>
+            <button onclick="toggleTopicTag('9大4小')" data-topic="9大4小" class="topic-pill flex-shrink-0 px-3 py-2 rounded-xl text-xs font-black bg-amber-50 text-amber-800 border border-amber-200">👨‍👩‍👧‍👦 13人團體內用</button>
+            <button onclick="toggleTopicTag('運動用品')" data-topic="運動用品" class="topic-pill flex-shrink-0 px-3 py-2 rounded-xl text-xs font-black bg-emerald-50 text-emerald-800 border border-emerald-200">👟 運動/Outlet</button>
+            <button onclick="toggleTopicTag('雨備')" data-topic="雨備" class="topic-pill flex-shrink-0 px-3 py-2 rounded-xl text-xs font-black bg-indigo-50 text-indigo-800 border border-indigo-200">☔ 雨備室內</button>
+          </div>
+        </div>
+
+        <!-- 分區按鈕 -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-2 border-t border-slate-100 pb-1">
+          <button onclick="setRegionFilter('all')" data-reg="all" class="region-pill flex-shrink-0 px-3.5 py-2 rounded-xl text-sm font-black bg-slate-800 text-white">全島</button>
+          <button onclick="setRegionFilter('north')" data-reg="north" class="region-pill flex-shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700">北部 (古宇利/名護)</button>
+          <button onclick="setRegionFilter('central')" data-reg="central" class="region-pill flex-shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700">中部 (恩納/美國村)</button>
+          <button onclick="setRegionFilter('naha')" data-reg="naha" class="region-pill flex-shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700">那霸市區</button>
+          <button onclick="setRegionFilter('south')" data-reg="south" class="region-pill flex-shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700">南部 (豐崎/南城)</button>
+        </div>
+      </section>
+
+      <!-- 篩選統計列 -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+        <div class="flex items-center gap-2">
+          <h3 class="text-lg font-black text-slate-900" id="list-title">推薦地點一覽</h3>
+          <span id="results-count" class="text-sm bg-sky-100 text-sky-800 px-3 py-0.5 rounded-full font-black">55 處</span>
+        </div>
+        <button id="reset-inline-btn" onclick="resetAllFilters()" class="hidden text-xs font-black text-rose-600 underline">清除全部篩選</button>
+      </div>
+
+      <!-- 卡片網格 -->
+      <div id="cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+      <!-- 空狀態 -->
+      <div id="empty-state" class="hidden flex-col items-center justify-center py-12 text-center space-y-3">
+        <div class="w-16 h-16 bg-slate-200 rounded-full flex items-center justify-center text-slate-500 text-2xl">
+          <i class="fa-solid fa-magnifying-glass-location"></i>
+        </div>
+        <h4 class="font-black text-lg text-slate-700">找不到符合條件的地點</h4>
+        <button onclick="resetAllFilters()" class="px-6 py-3 bg-sky-600 text-white rounded-2xl text-base font-black">重置所有篩選</button>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         分頁 3：2026/11 日本退稅新制 & 那霸機場【退現金】攻略
+         ============================================================ -->
+    <div id="view-tax" class="hidden space-y-5">
+
+      <section class="bg-gradient-to-br from-rose-600 via-red-600 to-orange-500 rounded-3xl p-5 text-white shadow-lg space-y-3">
+        <div class="inline-flex items-center gap-1.5 bg-white/20 px-3 py-1 rounded-full text-xs font-black">
+          <i class="fa-solid fa-triangle-exclamation"></i> 2026 年 11 月 1 日起全面實施新制
+        </div>
+        <h2 class="text-xl font-black leading-snug">
+          日本退稅改「先付後退」<br/>那霸機場領日圓現金全流程
+        </h2>
+        <div class="bg-black/20 rounded-2xl p-3.5 text-sm leading-relaxed space-y-1.5 font-medium">
+          <p>1️⃣ <strong>結帳先付「含稅全額」</strong>：免稅門檻同店同日<strong>未稅滿 ¥5,000</strong>（一般品與消耗品已合併計算）。</p>
+          <p>2️⃣ <strong>⚠️ 託運前先過海關確認</strong>：抵那霸機場 <strong>國際線 3F 報到大廳</strong>，先刷護照或用 VJW 確認，<strong>綠燈才能託運行李！</strong></p>
+          <p>3️⃣ <strong>出境後自助機領現金</strong>：過安檢與出境審查後，至 <strong>國際線 2F 候機室（41-42 / 43B 登機口旁）Self Tax Refund</strong> 機台掃護照領日圓現金（<strong>06:00–21:00</strong>）。</p>
+        </div>
+        <div class="bg-amber-300 text-slate-950 rounded-2xl p-3 text-sm font-black">
+          ⏰ 針對您 01/28(四) 還車警告：PDF 原訂 17:00 OTS 還車（18:08 抵機場），13 人遇新制退現金會<strong>非常趕</strong>！強烈建議<strong>改 15:30 還車</strong>，或先載長輩小孩＋行李直達 3F 排海關確認！
+        </div>
+      </section>
+
+      <!-- 拿給店員看的雙語詢問卡 -->
+      <section class="bg-white rounded-3xl p-4 border-2 border-emerald-400 shadow-sm space-y-2.5">
+        <h3 class="font-black text-base text-emerald-800">💬 結帳前直接給店員看（確認能否領現金）</h3>
+        <div class="bg-emerald-50 rounded-2xl p-4 border border-emerald-200 space-y-2">
+          <p class="text-lg font-black text-slate-900 leading-snug">
+            すみません、こちらは那覇空港で「<span class="text-emerald-700 underline">現金</span>」の免税返金（Self Tax Refund）に対応していますか？
+          </p>
+          <p class="text-sm font-bold text-slate-700">
+            Excuse me, does this store support <span class="text-emerald-700 underline">CASH</span> tax refund at Naha Airport (Self Tax Refund machine)?
+          </p>
+          <p class="text-xs font-bold text-emerald-800 pt-1 border-t border-emerald-200">
+            ※ 若店家僅支援退信用卡／銀行帳戶（無配合機場現金機），結帳後依明細 QR Code 綁定信用卡即可，約 7–14 個工作天入帳。
+          </p>
+        </div>
+      </section>
+
+      <!-- 機場位置與燈號對照 -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white rounded-3xl p-4 border border-slate-200 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-black text-base text-slate-900">🛫 那霸機場 2 大退稅點</h3>
+          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3 space-y-1">
+            <div class="font-black text-sky-900">① 託運前｜國際線 3F 報到大廳</div>
+            <p>A. <strong>TAX Refund 申報機（KIOSK）</strong>刷護照</p>
+            <p>B. 連專用 Wi-Fi 用 <strong>Visit Japan Web</strong> 免排隊確認：</p>
+            <div class="flex items-center justify-between bg-white px-2.5 py-2 rounded-xl border border-sky-200 mt-1">
+              <span class="font-mono text-xs font-black truncate">Customs_WiFi_For_TaxRefund</span>
+              <button onclick="copyToClipboard('Customs_WiFi_For_TaxRefund', '退稅Wi-Fi名稱')" class="px-2.5 py-1 bg-sky-600 text-white rounded-lg text-xs font-black flex-shrink-0 ml-2">複製</button>
+            </div>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 space-y-1">
+            <div class="font-black text-emerald-900">② 出境後｜國際線 2F 候機區</div>
+            <p>📍 <strong>41–42 / 43B 登機口旁</strong></p>
+            <p>機台：<strong>Self Tax Refund 自助退稅機</strong>（掃護照領日圓紙鈔＋硬幣）</p>
+            <p class="font-black text-emerald-800">⏰ 06:00 ～ 21:00</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-4 border border-slate-200 shadow-sm space-y-2 text-sm">
+          <h3 class="font-black text-base text-slate-900">🚦 海關確認結果燈號</h3>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3">
+            <div class="font-black text-emerald-900">🟢 Completed（完成免查驗）</div>
+            <p class="text-slate-700">直接去櫃檯託運行李 → 過安檢出境 → 2F 領現金！</p>
+          </div>
+          <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3">
+            <div class="font-black text-rose-900">🔴 Not Completed（抽中查驗）</div>
+            <p class="text-slate-700">帶<strong>護照＋明細單＋退稅商品本體</strong>去 3F 海關人工櫃檯核驗，變綠燈再去託運。</p>
+          </div>
+          <div class="bg-slate-100 border border-slate-300 rounded-2xl p-3">
+            <div class="font-black text-slate-800">⚫ Not approved / Expired</div>
+            <p class="text-slate-600">未帶商品出境或超過 90 天，無法退稅。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 離線退現金粗估計算機 -->
+      <section class="bg-white rounded-3xl p-4 border border-slate-200 shadow-sm space-y-3.5">
+        <div>
+          <h3 class="font-black text-base text-slate-900">🧮 退現金金額粗估計算機（離線可用）</h3>
+          <p class="text-xs text-slate-500 font-bold">實際手續費依各退稅商與現場機台公告為準，現金以 ¥100 為單位捨去</p>
+        </div>
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">結帳含稅總金額（日圓 ¥）</label>
+          <input type="number" id="tax-input-amount" value="33000" min="0" step="100" oninput="calculateTaxRefund()" class="w-full px-4 py-3 bg-slate-50 border-2 border-slate-200 rounded-2xl text-lg font-mono font-black focus:outline-none focus:border-sky-500" />
+          <div class="flex flex-wrap gap-1.5 mt-2">
+            <button onclick="setTaxAmount(5500)" class="px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-black">¥5,500</button>
+            <button onclick="setTaxAmount(11000)" class="px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-black">¥11,000</button>
+            <button onclick="setTaxAmount(33000)" class="px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-black">¥33,000</button>
+            <button onclick="setTaxAmount(55000)" class="px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-black">¥55,000</button>
+            <button onclick="setTaxAmount(100000)" class="px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-black">¥100,000</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <div class="text-xs font-black text-slate-600 mb-1">商品稅率</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="setTaxRate(0.10)" id="tax-rate-10" class="py-2 rounded-xl text-sm font-black bg-sky-600 text-white">10% 一般/鞋服</button>
+              <button onclick="setTaxRate(0.08)" id="tax-rate-8" class="py-2 rounded-xl text-sm font-black bg-slate-100 text-slate-700">8% 食品零食</button>
+            </div>
+          </div>
+          <div>
+            <div class="text-xs font-black text-slate-600 mb-1">預估手續費（依含稅額）</div>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button onclick="setTaxFeeRate(0.025)" id="tax-fee-25" class="py-2 rounded-xl text-xs font-black bg-amber-500 text-white">2.5%</button>
+              <button onclick="setTaxFeeRate(0.035)" id="tax-fee-35" class="py-2 rounded-xl text-xs font-black bg-slate-100 text-slate-700">3.5% 估</button>
+              <button onclick="setTaxFeeRate(0.045)" id="tax-fee-45" class="py-2 rounded-xl text-xs font-black bg-slate-100 text-slate-700">4.5% 保守</button>
+            </div>
+          </div>
+        </div>
+        <div id="tax-threshold-warning" class="hidden bg-rose-50 border border-rose-300 text-rose-800 rounded-2xl p-3 text-sm font-black">
+          ⚠️ 未稅金額未滿 ¥5,000 免稅門檻！
+        </div>
+        <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200 space-y-1.5 text-sm">
+          <div class="flex justify-between"><span class="text-slate-600 font-bold">換算未稅金額</span><span id="tax-out-excl" class="font-mono font-black">¥30,000</span></div>
+          <div class="flex justify-between"><span class="text-slate-600 font-bold">內含消費稅</span><span id="tax-out-gross" class="font-mono font-black">¥3,000</span></div>
+          <div class="flex justify-between"><span class="text-slate-600 font-bold">預估手續費</span><span id="tax-out-fee" class="font-mono font-black text-rose-600">- ¥825</span></div>
+          <div class="flex justify-between items-center pt-2 border-t border-slate-200">
+            <span class="font-black text-base text-slate-900">預估實領日圓現金</span>
+            <span id="tax-out-cash" class="font-mono font-black text-2xl text-emerald-700">¥2,100</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 階段互動檢核表 -->
+      <section class="bg-white rounded-3xl p-4 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-black text-base text-slate-900">✅ 退現金 3 階段檢核表</h3>
+          <button onclick="resetTaxChecks()" class="px-3 py-1 rounded-xl bg-slate-100 text-xs font-black text-slate-600">清除勾選</button>
+        </div>
+        <div id="tax-checklist-container" class="space-y-3"></div>
+      </section>
+
+      <!-- 13 人家族退稅省時心法 -->
+      <section class="bg-sky-50 border-2 border-sky-200 rounded-3xl p-4 space-y-2 text-sm">
+        <h3 class="font-black text-base text-sky-950">👨‍👩‍👧‍👦 13 人家族退稅 4 大神招</h3>
+        <p><strong>① 集中 1～2 本護照結帳：</strong>機場退稅是一本護照分開刷，集中結帳不只輕鬆湊滿 ¥5,000，到機場也不用 9 位大人輪流排隊！</p>
+        <p><strong>② 退稅專用行李箱：</strong>退稅商品集中收在 1～2 咖好開的箱子（或提袋），萬一海關亮紅燈抽驗才不會翻箱倒櫃。</p>
+        <p><strong>③ 先送長輩小孩再去還車：</strong>1/28 先由司機送長輩、4 小孩與大行李到國際線 3F，空車再去加油還 OTS。</p>
+        <p><strong>④ 境內絕不拆封消耗品：</strong>退稅的零食、藥妝請回台灣再開；單張收據採全有或全無核定。</p>
+      </section>
+    </div>
+  </main>
+
+  <!-- 桌機右下浮動輪盤鈕 -->
+  <button onclick="openWheelModal()" class="hidden md:flex fixed right-6 bottom-6 z-30 items-center gap-2 px-5 py-3.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 text-white font-black shadow-xl hover:scale-105 active:scale-95 transition">
+    <i class="fa-solid fa-dharmachakra text-xl"></i> 命運決策輪盤
+  </button>
+
+  <!-- 手機底部安全區導覽列 -->
+  <nav class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200 pt-2 px-2 safe-bottom-bar z-30 md:hidden flex items-center justify-around shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
+    <button onclick="switchMainTab('itinerary')" id="mnav-itinerary" class="flex flex-col items-center text-sky-600 text-xs font-black py-1 px-2">
+      <i class="fa-solid fa-calendar-days text-xl mb-0.5"></i><span>行程</span>
+    </button>
+    <button onclick="switchMainTab('explore')" id="mnav-explore" class="flex flex-col items-center text-slate-500 text-xs font-bold py-1 px-2">
+      <i class="fa-solid fa-map-location-dot text-xl mb-0.5"></i><span>景點</span>
+    </button>
+    <button onclick="openWheelModal()" class="-mt-7 w-14 h-14 rounded-full bg-gradient-to-tr from-amber-500 to-orange-500 text-white flex items-center justify-center shadow-lg text-2xl border-4 border-white active:scale-95 transition" aria-label="命運輪盤">
+      <i class="fa-solid fa-dharmachakra"></i>
+    </button>
+    <button onclick="switchMainTab('tax')" id="mnav-tax" class="flex flex-col items-center text-slate-500 text-xs font-bold py-1 px-2">
+      <i class="fa-solid fa-yen-sign text-xl mb-0.5"></i><span>退稅</span>
+    </button>
+    <button onclick="openBookmarksTab()" id="mnav-bookmark" class="flex flex-col items-center text-slate-500 text-xs font-bold py-1 px-2">
+      <i class="fa-solid fa-heart text-xl mb-0.5"></i><span>收藏</span>
+    </button>
+  </nav>
+
+  <!-- 📡 省流量即時人潮查詢 Modal -->
+  <div id="crowd-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3">
+    <div class="bg-white rounded-3xl w-full max-w-md max-h-[90vh] overflow-y-auto p-4 sm:p-5 space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <div class="inline-flex items-center gap-1 bg-sky-100 text-sky-800 px-2.5 py-0.5 rounded-full text-xs font-black mb-1">
+            📡 按需查詢・極省漫遊流量
+          </div>
+          <h3 id="crowd-place-name" class="font-black text-lg text-slate-900 leading-snug"></h3>
+          <p id="crowd-jst-time" class="text-xs font-bold text-slate-500"></p>
+        </div>
+        <button onclick="closeCrowdModal()" class="w-9 h-9 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <!-- 1. 0 流量離線時段預估 -->
+      <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-black text-slate-600">離線 0 流量｜沖繩當下時段預估</span>
+          <span id="crowd-now-badge" class="px-2.5 py-0.5 rounded-full text-xs font-black"></span>
+        </div>
+        <!-- 09:00 ~ 21:00 長條圖 -->
+        <div id="crowd-bars" class="flex items-end justify-between gap-1 h-24 pt-2 px-1"></div>
+        <div class="flex justify-between text-[10px] font-mono font-bold text-slate-400 px-1">
+          <span>09</span><span>11</span><span>13</span><span>15</span><span>17</span><span>19</span><span>21時</span>
+        </div>
+        <p id="crowd-advice-text" class="text-xs font-bold text-slate-700 leading-relaxed pt-1 border-t border-slate-200"></p>
+      </div>
+
+      <!-- 2. 按一下才連網抓 Google 即時人潮 -->
+      <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-3.5 space-y-2.5">
+        <div class="text-sm font-black text-emerald-900">🌐 查詢當下 Google 現場即時人潮</div>
+        <p class="text-xs text-emerald-900/90 leading-relaxed font-medium">
+          因 Google 未開放免費即時人潮 API，本頁平常<strong>絕不背景偷吃流量</strong>！按下按鈕後只開啟單一查詢頁，滑到「熱門時段」即可看到<strong>紅色即時柱狀條（目前比平常多/少）</strong>。
+        </p>
+        <div class="grid grid-cols-1 gap-2">
+          <a id="crowd-google-search-link" href="#" target="_blank" rel="noopener" class="py-3 px-4 rounded-2xl bg-emerald-600 text-white font-black text-sm text-center shadow-sm active:scale-95 transition">
+            🔎 單次抓 Google 即時人潮（最省流量・純網頁）
+          </a>
+          <a id="crowd-google-maps-link" href="#" target="_blank" rel="noopener" class="py-2.5 px-4 rounded-2xl bg-sky-600 text-white font-black text-sm text-center active:scale-95 transition">
+            🗺️ 開啟 Google Maps 看現場熱門時段
+          </a>
+        </div>
+      </div>
+
+      <!-- 3. 家人回報筆記 (離線存入 localStorage) -->
+      <div class="space-y-2">
+        <div class="text-xs font-black text-slate-600">📝 快速標記剛剛查到的結果（幫同車家人記錄）</div>
+        <div class="grid grid-cols-3 gap-2">
+          <button onclick="saveCrowdLog('🟢 免排隊/人少')" class="py-2 rounded-xl bg-emerald-100 text-emerald-900 text-xs font-black active:scale-95">🟢 人少免排</button>
+          <button onclick="saveCrowdLog('🟡 等15–30分')" class="py-2 rounded-xl bg-amber-100 text-amber-900 text-xs font-black active:scale-95">🟡 略需等候</button>
+          <button onclick="saveCrowdLog('🔴 爆滿大排隊')" class="py-2 rounded-xl bg-rose-100 text-rose-900 text-xs font-black active:scale-95">🔴 爆滿避開</button>
+        </div>
+        <div id="crowd-saved-note" class="hidden text-xs font-bold text-indigo-700 bg-indigo-50 px-3 py-2 rounded-xl"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 自訂住宿座標 Modal -->
+  <div id="custom-hotel-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-md p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-black text-lg text-slate-900">📍 新增自訂住宿座標</h3>
+        <button onclick="closeCustomHotelModal()" class="w-9 h-9 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">飯店 / 地點名稱</label>
+          <input type="text" id="custom-hotel-name" placeholder="例如：那霸機場 / 新飯店" class="w-full px-3.5 py-2.5 bg-slate-50 border-2 border-slate-200 rounded-xl text-base" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">緯度 (Lat)</label>
+            <input type="number" step="0.0001" id="custom-hotel-lat" placeholder="26.2124" class="w-full px-3.5 py-2.5 bg-slate-50 border-2 border-slate-200 rounded-xl text-base font-mono" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">經度 (Lng)</label>
+            <input type="number" step="0.0001" id="custom-hotel-lng" placeholder="127.6792" class="w-full px-3.5 py-2.5 bg-slate-50 border-2 border-slate-200 rounded-xl text-base font-mono" />
+          </div>
+        </div>
+        <p class="text-xs text-slate-500">提示：在 Google Maps 長按地圖紅針即可複製經緯度。</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button onclick="closeCustomHotelModal()" class="py-3 rounded-2xl bg-slate-100 font-black text-slate-700">取消</button>
+        <button onclick="saveCustomHotel()" class="py-3 rounded-2xl bg-sky-600 text-white font-black">儲存並切換</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 命運決策大輪盤 Modal -->
+  <div id="wheel-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3">
+    <div class="bg-white rounded-3xl w-full max-w-lg max-h-[92vh] overflow-y-auto p-4 sm:p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-black text-lg text-slate-900">🎡 命運決策大輪盤</h3>
+          <p id="wheel-source-label" class="text-xs font-bold text-sky-600">選擇困難症救星（離線可用）</p>
+        </div>
+        <button onclick="closeWheelModal()" class="w-9 h-9 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+        <button onclick="loadWheelPreset('current')" class="flex-shrink-0 px-3 py-1.5 rounded-xl bg-sky-100 text-sky-800 text-xs font-black">目前篩選</button>
+        <button onclick="loadWheelPreset('near15')" class="flex-shrink-0 px-3 py-1.5 rounded-xl bg-teal-100 text-teal-800 text-xs font-black">住宿15km內</button>
+        <button onclick="loadWheelPreset('groupfood')" class="flex-shrink-0 px-3 py-1.5 rounded-xl bg-rose-100 text-rose-800 text-xs font-black">13人餐廳</button>
+        <button onclick="loadWheelPreset('pdf')" class="flex-shrink-0 px-3 py-1.5 rounded-xl bg-indigo-100 text-indigo-800 text-xs font-black">PDF清單</button>
+        <button onclick="loadWheelPreset('shop')" class="flex-shrink-0 px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-black">購物/運動</button>
+        <button onclick="loadWheelPreset('rain')" class="flex-shrink-0 px-3 py-1.5 rounded-xl bg-slate-200 text-slate-800 text-xs font-black">雨備去哪</button>
+      </div>
+
+      <div class="relative flex flex-col items-center justify-center pt-2">
+        <div class="wheel-pointer z-10 -mb-3"></div>
+        <div class="w-full max-w-[330px] aspect-square relative">
+          <canvas id="wheel-canvas" class="w-full h-full rounded-full shadow-xl border-4 border-slate-800"></canvas>
+        </div>
+        <p id="wheel-count-info" class="text-xs font-bold text-slate-500 mt-2"></p>
+      </div>
+
+      <button id="spin-btn" onclick="spinWheel()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 text-white font-black text-lg shadow-lg active:scale-95 transition">
+        🎲 開始旋轉！
+      </button>
+
+      <div id="wheel-result-box" class="hidden bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 space-y-2.5">
+        <div class="text-xs font-black text-amber-700">🎉 命運之神幫你們選中了：</div>
+        <div id="wheel-result-name" class="text-xl font-black text-slate-900"></div>
+        <div id="wheel-result-meta" class="text-sm font-bold text-slate-700"></div>
+        <div id="wheel-result-hours" class="text-xs font-bold text-rose-700"></div>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button onclick="goToWinnerCard()" class="py-2.5 rounded-xl bg-sky-600 text-white text-sm font-black">查看詳細評論</button>
+          <a id="wheel-result-map" href="#" target="_blank" rel="noopener" class="py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-black text-center">開啟地圖導航</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 訊息提示 -->
+  <div id="toast" class="toast-enter fixed bottom-24 md:bottom-8 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl text-sm font-black whitespace-nowrap max-w-[90vw] truncate"></div>
+
+<script>
+/* ==========================================================================
+   1. 本趟 3 間實際住宿飯店
+   ========================================================================== */
+const MY_HOTELS = [
+  {
+    id: 'h_living_inn',
+    shortName: 'D1 旭橋麗文',
+    dates: '01/23(六) – 01/24(日)｜1晚',
+    name: '旭橋驛前麗文飯店高級店',
+    enName: 'Living Inn Asahibashieki Station Premier',
+    area: '那霸市區（旭橋站）',
+    lat: 26.2116, lng: 127.6745,
+    address: '沖縄県那覇市東町11-17',
+    phone: '098-943-1339',
+    mapcode: '33 126 706*55',
+    checkInfo: '入住 15:00～ / 退房 10:00（距單軌旭橋站步行約 3 分鐘）',
+    tips: '第 1 晚無租車最省錢！1/24 早上建議由 2–3 位駕駛先去 OTS 取車，再開回飯店樓下接長輩、4 小孩與行李，順便在旁邊 Lawson 買早餐與善哉紅豆冰。'
+  },
+  {
+    id: 'h_kourijima',
+    shortName: 'D2-D3 古宇利別墅',
+    dates: '01/24(日) – 01/26(二)｜2晚',
+    name: '古宇利泳池別墅 (Coldio)',
+    enName: 'Pool Villa Kourijima by Coldio Smart Resort',
+    area: '北部（古宇利島）',
+    lat: 26.6968, lng: 128.0218,
+    address: '沖縄県国頭郡今帰仁村古宇利126-2',
+    phone: '050-3362-0221',
+    mapcode: '485 692 333*14',
+    checkInfo: '入住 15:00–24:00 / 退房 11:00（⚠️ 無人自助平板 Check-in）',
+    tips: '① 出發前務必把 Email 內的入住密碼 / QR Code 截圖離線保存！② 免費停車位充足。③ 古宇利島上夜間無超商餐廳，1/24 進島前務必先吃飽＆買齊隔天早餐與宵夜。'
+  },
+  {
+    id: 'h_resol_naha',
+    shortName: 'D4-D5 Resol那霸',
+    dates: '01/26(二) – 01/28(四)｜2晚',
+    name: '那霸利索爾特里尼提飯店',
+    enName: 'Hotel Resol Trinity Naha',
+    area: '那霸市區（旭橋站）',
+    lat: 26.2123, lng: 127.6766,
+    address: '沖縄県那覇市旭町7',
+    phone: '098-863-9269',
+    mapcode: '33 126 679*66',
+    checkInfo: '入住 15:00～ / 退房 11:00（頂樓有住客免費大浴場！）',
+    tips: '⚠️ 重大停車提醒：飯店立體機械車位【限高 1.5m、限寬 1.8m】！休旅車停不進去，請先臨停卸行李，再請櫃檯指引停周邊平面投幣停車場。步行約 10 分鐘可達國際通。'
+  }
+];
+
+/* ==========================================================================
+   2. 6 天 5 夜推薦路線（含 2 長輩＋4 小孩適合度標籤：must / queue / caution / skip）
+   ========================================================================== */
+const ITINERARY_DAYS = [
+  {
+    day: 1,
+    date: '01/23 (六)',
+    pace: '🟢 節奏適中（晚班機以休息為主）',
+    paceCls: 'bg-emerald-500 text-white',
+    title: '出發飛往沖繩 ✈️ 輕軌/計程車直達旭橋',
+    hotelId: 'h_living_inn',
+    routeFlow: '東港計程車接駁 → 高雄小港 → 那霸機場 → 計程車直達飯店 → 超商宵夜早點睡',
+    pdfFix: '👴👶 長輩＋小孩晚班機落地已快晚上 8 點，強烈建議從那霸機場改搭 3–4 台計程車直達飯店（約 10 分鐘免扛行李走空橋），且「鳥玉 泉崎店」22:00 打烊不用硬趕！',
+    stops: [
+      { time: '17:15', name: '東港計程車接駁（洪先生）', type: 'move', stay: '出發', badges: ['must'], note: '電話/LINE：0971-123-303。出發前確認護照、台灣駕照正本、日文譯本。' },
+      { time: '19:45', name: '抵達那霸機場（國際線）', type: 'move', stay: '約 55 分', badges: ['caution'], familyTip: '推行李＋帶 2 長輩 4 小孩，直接搭 3–4 台計程車（車程 10 分，¥1,500上下）比搭單軌輕鬆非常多！', note: '若搭單軌需走長空橋至國內線再搭 5 站到旭橋站。' },
+      { time: '20:55', name: '入住：旭橋驛前麗文飯店高級店', type: 'hotel', stay: '早點休息', badges: ['must'], note: '東町 11-17。趕快讓長輩與 4 位小朋友洗澡休息，養精蓄銳迎接明天！' },
+      { time: '21:30', name: '鳥玉 泉崎店（原定晚餐）→ 改超商宵夜', type: 'food', stay: '彈性', placeId: 'toritama', badges: ['skip'], familyTip: '✂️ 建議刪減：22:00 就打烊且 13 人需拆桌，晚班機太趕！改去樓下 Lawson 買炸雞飯糰＋善哉紅豆冰回房輕鬆吃（想吃鳥玉改 D6 中午）。', note: '若飛機提早降落且 21:10 前就進房，可派年輕人去外帶。' }
+    ],
+    rainPlan: '若下大雨，務必在國際線 1F 計程車乘車處直接搭車到飯店門口，完全免淋雨！',
+    warnings: [
+      '飛機上或小港機場先讓 4 位小朋友吃點心墊胃，落地才不會餓到哭鬧。',
+      '再次檢查所有預計開車的駕駛都有帶「台灣駕照正本＋日文譯本＋護照」。'
+    ]
+  },
+  {
+    day: 2,
+    date: '01/24 (日)',
+    pace: '🔴 原排太匆忙！（強烈建議刪減 2 站）',
+    paceCls: 'bg-rose-600 text-white',
+    title: 'OTS 取車 🚗 美國村夕陽・迴轉壽司・進古宇利',
+    hotelId: 'h_kourijima',
+    routeFlow: '司機取車回飯店接人 → (泊港/Main Place 二擇一) → 代表買 hoppepan → 美國村(必去) → 16:00 抽迴轉壽司 → 18:15 北上古宇利',
+    pdfFix: '👴👶 今天是 6 天中最容易累垮的一天！13 人開 2–3 台車還要北上 75 分鐘進古宇利，建議「泊港」與「Main Place」二擇一，hoppepan 派代表下車買，把體力留給美國村與早點進 Villa！',
+    stops: [
+      { time: '08:20', name: '司機代表先去 OTS 取車 → 回飯店接人', type: 'move', stay: '約 90 分', badges: ['must'], familyTip: '🌟 省力必學：2–3 位駕駛搭車去取車，長輩與 4 小孩在飯店吹暖氣睡飽＋去樓下 Lawson 買早餐與善哉紅豆冰，10:20 樓下直接上車！', note: '記得加租 ETC 卡，走沖繩自動車道省去排隊抽票找零。' },
+      { time: '11:00', name: '泊港漁市場（現吃生魚片海鮮）', type: 'food', stay: '50 分', placeId: 'tomari_fish', badges: ['caution','skip'], familyTip: '⚠️ 視喜好二擇一：多為「立食站著吃」且生食居多，對長輩與小孩較不方便；若大人很想吃，建議買了生魚片盒在戶外快速吃 40 分就走，或直接改去下一站吹暖氣！', note: '免費停車場，生魚片與甜蝦握壽司非常便宜。' },
+      { time: '12:15', name: 'San-A 那霸 Main Place（或沖繩縣立博物館）', type: 'shop', stay: '70 分', placeId: 'san_a_main', badges: ['caution'], familyTip: '💡 若已逛泊港且大家會累，這站可縮短或只讓小孩進來吃熟食午餐上廁所；「縣立博物館」留作今天下雨的備案就好，別硬塞！', note: '1F 有大戶屋、和風亭等大座位家庭餐廳，非常適合長輩小孩。' },
+      { time: '13:45', name: 'hoppepan 手作麵包店（浦添）', type: 'food', stay: '20 分', placeId: 'hoppepan', badges: ['queue','skip'], familyTip: '✂️ 派代表下車即可！門口僅 3–4 車位，13 人全下車太耗時。派 1–2 位採買手下車掃貨（多買明天古宇利早餐！），長輩小孩在車上休息。', note: '週四～週日營業，今天週日剛好有開！請備日圓現金。' },
+      { time: '14:40', name: '美國村 Depot Island ＋ Blue Seal 吃冰', type: 'spot', stay: '80 分', placeId: 'american_village', badges: ['must'], familyTip: '🌟 必去推薦：免費大型停車場好停、路平坦好推車！歐美繽紛建築＋海邊散步＋吃 Blue Seal 冰淇淋，長輩小孩都會超開心。', note: '招牌摩天輪已拆除，海濱步道與冬季點燈依然超美。' },
+      { time: '16:00', name: '早晚餐：迴轉壽司市場 美浜店', type: 'food', stay: '75 分', placeId: 'gurume_sushi', badges: ['must','queue'], familyTip: '⏳ 超級易排隊！務必派 1 位大人「16:00 準時抽號碼牌」（13 人拆 2–3 桌最快，抽號後不可加人），16:30 第一輪開吃免排 2 小時！', note: '有中文平板、炸雞薯條玉子燒，小孩超愛。' },
+      { time: '18:15', name: '北上前往古宇利島 → 入住泳池別墅', type: 'hotel', stay: '車程 75 分', badges: ['must','caution'], familyTip: '⚠️ 務必 18:15–18:30 出發！古宇利橋晚上完全無路燈，19:40 前安全進 Villa 休息最重要。', note: '進橋前在名護超商補買水、牛奶、水果。MapCode: 485 692 333*14。' }
+    ],
+    rainPlan: '週日若下雨，直接刪掉泊港，中午整團吹暖氣逛「San-A Main Place ＋ 沖繩縣立博物館」或海景室內百貨「PARCO CITY」，16:00 再去吃美浜迴轉壽司直奔古宇利。',
+    warnings: [
+      '今天週日 12:00–18:00 國際通封街，開車務必避開！',
+      '古宇利別墅為無人平板自助入住，務必先截圖 Email 內的入住密碼。'
+    ]
+  },
+  {
+    day: 3,
+    date: '01/25 (一)',
+    pace: '🟡 稍微偏趕（簡化外帶與換大座位晚餐最順）',
+    paceCls: 'bg-amber-500 text-white',
+    title: '古宇利藍 🌊 美麗海水族館・平日車遊賞櫻🌸',
+    hotelId: 'h_kourijima',
+    routeFlow: '別墅早餐 → 大橋南端(必去) → 古宇利海洋塔(10:00必去) → 美麗海水族館(必去) → 漁師食堂 → 星巴克海景 → 八重岳車遊賞櫻 → 名護晚餐 → 回別墅',
+    pdfFix: '👴👶 美麗海水族館園區很大（要走不少路），建議把小店「Sinmay」改派代表外帶、「松田商店」直接刪掉改寬敞星巴克、「八重岳」純開車賞櫻免爬坡，長輩小孩才不會走到鐵腿！',
+    stops: [
+      { time: '09:30', name: '古宇利大橋 南端觀景台', type: 'spot', stay: '20 分', placeId: 'kouri_bridge_view', badges: ['must'], familyTip: '🌟 必去推薦：下車 10 秒就拍到整座跨海大橋與果凍海，免走路超友善！', note: '早上順光最美。前一天買好麵包或 09:15 停 Lawson 今歸仁買飯糰。' },
+      { time: '10:00', name: '古宇利海洋塔（自動駕駛遊園車）', type: 'spot', stay: '55 分', placeId: 'kouri_tower', badges: ['must'], familyTip: '🌟 必去推薦：坐無人高爾夫球車上山完全免爬坡！長輩輕鬆、4 位小孩會尖叫超愛。', note: '⚠️ 10:00 才開門（非原排 09:04）。' },
+      { time: '11:05', name: 'Sinmay Coffee 現刨生黑糖拿鐵', type: 'food', stay: '20 分', placeId: 'sinmay_coffee', badges: ['skip'], familyTip: '✂️ 建議派代表外帶！座位極少，13 人下車會卡住；直接派 2 位大人去點外帶在車上喝即可。', note: '10:00–16:30，往水族館必經順路。' },
+      { time: '11:45', name: '沖繩美麗海水族館（含 13:00 海豚秀）', type: 'spot', stay: '2.5–3 小時', placeId: 'churaumi', badges: ['must','queue','caution'], familyTip: '🌟 全趟最核心必去！務必停最近的「P7 立體停車場」。館內全無障礙坡道好推車；⚠️ 13:00 免費海豚秀在海邊半露天，1 月海風很冷記得幫長輩小孩穿防風帽外套！', note: '※ 若怕小孩 12 點餓，建議改「11:25 先吃漁師食堂 → 12:45 進水族館看 15:00 海豚秀」更從容！' },
+      { time: '14:15', name: '午餐：漁師食堂 大ばんぶる舞 本部店', type: 'food', stay: '60 分', placeId: 'obanburumai', badges: ['must','queue'], familyTip: '⏳ 易排隊＆售完提早關！座位寬敞好停車、鰻魚甜蝦定食超值；若怕 14:15 售完，強烈建議與水族館對調改 11:25 先吃。', note: '僅供午餐 11:00–16:00。' },
+      { time: '15:25', name: '星巴克 沖繩本部町店（❌ 不建議松田商店）', type: 'food', stay: '45 分', placeId: 'sbux_motobu', badges: ['must'], familyTip: '🌟 13 人午茶首選！2F 空間寬敞吹暖氣看無敵海景。備案「Fruit cafe 松田商店」僅 4 車位＋位少＋只收現金，不適合 13 人建議直接刪！', note: '隔壁就是豬肉蛋飯糰海景店。' },
+      { time: '16:15', name: '🌸 八重岳櫻之森公園（平日車遊賞櫻）', type: 'spot', stay: '35 分', placeId: 'yaedake_sakura', badges: ['must'], familyTip: '🌟 1 月季節限定必去！週一平日完全免塞車，直接「開車沿路賞 4,000 株寒緋櫻」＋平緩處下來拍張全家福即可，長輩完全不累！', note: '2027/01/16–31 正逢八重岳櫻花祭！' },
+      { time: '17:05', name: 'BIG EXPRESS 本部店（超市補給）', type: 'shop', stay: '40 分', placeId: 'big_express_motobu', badges: ['caution'], familyTip: '🚨 名護炸雞 カリッジ 與 PANCHORI-NA 麵包店今天「週一公休」已自動幫您略過！', note: '採買明早別墅早餐、水果與零食。' },
+      { time: '18:10', name: '晚餐：蒲田とんかつ 富善（或改燒肉王/CoCo）', type: 'food', stay: '75 分', placeId: 'tomizen_nago', badges: ['queue','caution'], familyTip: '⚠️ 富善座位較少（約 25–30 席），13 人容易拆桌等候！若這天大家已累，強烈推薦改吃名護「燒肉王（大沙發桌可先訂位）」或「CoCo壹番屋（開到 22:00 小孩超愛）」！', note: '富善週二休（週一有開，L.O. 20:00）。' }
+    ],
+    rainPlan: '美麗海水族館本身就是最強室內點！下雨時取消八重岳下車步行，拉長待在星巴克海景店或提早去名護 AEON 吹暖氣吃飯。',
+    warnings: [
+      '今天最關鍵抉擇：建議「11:25 先吃漁師食堂 → 12:45 進水族館看 15:00 海豚秀」，長輩小孩準時吃午餐又不怕餐廳提早賣完！',
+      '海豚秀現場風大偏冷，備好暖暖包與防風外套。'
+    ]
+  },
+  {
+    day: 4,
+    date: '01/26 (二)',
+    pace: '🟡 適中微緊（跳過 Gordie’s 漢堡就變超順！）',
+    paceCls: 'bg-amber-500 text-white',
+    title: '南下那霸 🏮 琉球村・來客夢大血拚・波上宮',
+    hotelId: 'h_resol_naha',
+    routeFlow: '古宇利退房 → 琉球村(必去) → AEON MALL來客夢(午餐+逛街必去) → 波上宮(視體力) → 入住Resol那霸 → 久茂地晚餐',
+    pdfFix: '👴👶 原排中午去「Gordie’s 漢堡」對 13 人來說座位太少又會排隊，還要多上下車一次！強烈建議直接跳過，改去「AEON MALL 來客夢」吹暖氣吃美食街＋逛寶可夢中心，舒服十倍！',
+    stops: [
+      { time: '08:45', name: '古宇利別墅退房出發南下', type: 'move', stay: '車程 60 分', badges: ['must'], note: '若超想買昨天公休的「PANCHORI-NA 麵包」，09:10 可派 1 車繞進名護市區 10 分鐘外帶（今天週二有開！）。' },
+      { time: '10:00', name: '琉球村（太鼓表演＆古民家DIY）', type: 'spot', stay: '90 分', placeId: 'ryukyumura', badges: ['must'], familyTip: '🌟 適合三代同堂！免費大停車場、看熱鬧太鼓舞＆水牛車、小朋友可彩繪風獅爺，長輩也能坐著看表演拍紅瓦古厝。', note: '09:30–17:00，全年無休。' },
+      { time: '11:50', name: 'Gordie’s 美式炭烤漢堡（北谷）', type: 'food', stay: '60 分', placeId: 'gordies', badges: ['skip','queue'], familyTip: '✂️ 13 人強烈建議刪減！無法訂位、約 35 席中午常候位拆桌，且吃完馬上又要去來客夢。跳過這站直接去來客夢吃午餐，能多逛 1 小時又不趕！', note: '若年輕人分開行動想吃漢堡再前往。' },
+      { time: '12:15', name: 'AEON MALL 沖繩來客夢（午餐＋大血拚）', type: 'shop', stay: '3 小時', placeId: 'aeon_rycom', badges: ['must'], familyTip: '🌟 必去推薦！全室內吹暖氣、免費借推車、1F 大魚缸＋寶可夢中心小孩超嗨、超大美食街＋壽司郎讓 13 人隨選愛吃的，長輩逛累也能隨時坐著喝咖啡！', note: '運動品牌（Nike/ABC-MART/Sports Authority）也很齊全。' },
+      { time: '16:00', name: '波上宮（懸崖海上神社）', type: 'spot', stay: '35 分', placeId: 'naminoue', badges: ['caution'], familyTip: '⚠️ 停車位極少（不到 20 格）且有階梯！若長輩已累，可改停下方海灘場或由年輕人代表去買人氣「書包御守」（⚠️ 17:00 停賣！）。', note: '距 Resol 飯店僅 5 分鐘車程。' },
+      { time: '17:00', name: '入住：Hotel Resol Trinity Naha', type: 'hotel', stay: '連住2晚', badges: ['must','caution'], familyTip: '⚠️ 飯店機械車位【限高 1.5m】，休旅車必停周邊平面場！頂樓有免費大浴場，長輩晚上泡湯超解疲勞。', note: '先在飯店門口臨停讓長輩小孩下車吹暖氣。' },
+      { time: '18:15', name: '晚餐：島豚屋 久茂地店（或琉家拉麵）', type: 'food', stay: '90 分', placeId: 'shimabutaya', badges: ['must','queue'], familyTip: '🌟 必去推薦（務必先訂位！）：長輩吃清甜阿古豬蒸籠鍋、小孩吃厚切炸豬排，47 席質感佳！※ 想吃「琉家拉麵」因週三四休，只有今晚有機會。', note: '從飯店步行約 10 分鐘，晚上可小酌免開車。' }
+    ],
+    rainPlan: '若下豪雨直接取消琉球村與波上宮，整天悠閒逛「AEON MALL 來客夢」或加逛「PARCO CITY」，100% 室內最輕鬆！',
+    warnings: [
+      'Resol 飯店機械停車塔限高 1.5m，務必停平面停車場。',
+      '島豚屋 13 人務必提前訂位；波上宮御守 17:00 準時打烊。'
+    ]
+  },
+  {
+    day: 5,
+    date: '01/27 (三)',
+    pace: '🟢 最順暢舒服的一天！（僅瀨長島＆一蘭需注意）',
+    paceCls: 'bg-emerald-500 text-white',
+    title: '南部零回頭路 🛒 好市多・豐崎運動掃貨・瀨長島',
+    hotelId: 'h_resol_naha',
+    routeFlow: '飯店 → 好市多南城(10:00) → iias沖繩豐崎(午餐+XEBIO運動+DMM必去) → 瀨長島(視風勢) → 回飯店停車 → 步行國際通分流吃晚餐',
+    pdfFix: '👴👶 已幫您消除 PDF 大回頭路！上午好市多＋中午全室內 iias 豐崎超輕鬆；但「瀨長島（階梯多＋冬風極大）」與「一蘭拉麵（B1 無電梯＋一人一格＋排 50 分）」請務必看下方長輩小孩分流建議！',
+    stops: [
+      { time: '09:55', name: '好市多 沖繩南城倉庫店（Costco）', type: 'shop', stay: '90 分', placeId: 'costco_nanjo', badges: ['must','queue'], familyTip: '🌟 適合全家吹暖氣推大推車逛！⚠️ 10:00 開門、只收 Mastercard 或現金、無免稅。熟食區 ¥180 熱狗與北海道霜淇淋超划算。', note: '加油站 08:30 就開，可順便便宜加油。' },
+      { time: '11:55', name: 'iias 沖繩豐崎（午餐＋XEBIO 運動＋DMM 水族館）', type: 'shop', stay: '3 小時', placeId: 'iias_toyosaki', badges: ['must'], familyTip: '🌟 三代同堂滿分神點！100% 室內平地好推車：① 1F/2F 寬敞美食街吃午餐 ② 爸爸媽媽逛 1F 超大【XEBIO 運動用品】 ③ 長輩帶小孩逛【DMM 水族館】或 3F 微縮樂園，各自滿足！', note: '若明天想輕鬆點，順路開車 3 分鐘就能先把隔壁 Outlet 逛掉一半！' },
+      { time: '15:15', name: '瀨長島 Umikaji Terrace（看海＋追飛機）', type: 'spot', stay: '75–90 分', placeId: 'senagajima', badges: ['caution','queue'], familyTip: '⚠️ 長輩＆幼童注意：全區階梯上下坡多、幾乎都是戶外座，1 月海邊東北季風「超級冷」！建議讓長輩在平地海濱拍完飛機就進室內咖啡廳吹暖氣（或視天氣縮短為 45 分）。', note: '幸福鬆餅需提前 2 週預約，沒訂位現場常等 1.5 小時。' },
+      { time: '17:20', name: '開回 Resol 飯店停好車休息', type: 'hotel', stay: '35 分', badges: ['must'], note: '把戰利品放回房間，長輩小孩先休息一下再走路去吃晚餐。' },
+      { time: '18:10', name: '國際通晚餐：一蘭拉麵 vs 13人團體大餐廳', type: 'food', stay: '90 分', placeId: 'ichiran_naha', badges: ['skip','queue'], familyTip: '✂️ 強烈建議分流！一蘭在 B1 無電梯、全為「一人一格」隔板座且常排 45–60 分，非常不適合 2 長輩＋4 小孩！建議長輩小孩改去附近【島唄三線琴居酒屋 ちぬまん】或【Steak House 88】（大桌可訂位），想吃一蘭的年輕人再自行去排！', note: '步行回飯店僅 10 分鐘，完全免開車。' },
+      { time: '19:45', name: '⭐ 提前採買：24H 唐吉訶德（分批進店）', type: 'shop', stay: '75 分', placeId: 'donki_kokusai', badges: ['queue','caution'], familyTip: '⚠️ 走道極窄「強烈禁推嬰兒車」！建議長輩先回飯店泡大浴場顧小孩，大人趁今晚把藥妝伴手禮買齊並收好「退稅專用行李箱」！', note: '晚上 20:00–22:00 免稅櫃檯人最多，建議 22:30 後或明早 9 點買最快。' }
+    ],
+    rainPlan: '好市多與 iias 沖繩豐崎（含 DMM、XEBIO、西松屋、LOFT）都是 100% 室內！下雨只要取消戶外的瀨長島即可，行程零受損。',
+    warnings: [
+      '日本好市多只收 Mastercard 或現金；肉類熟食（烤雞、火腿）絕不可帶回台灣！',
+      '今晚務必把退稅商品集中整理在 1–2 咖好開的行李箱內。'
+    ]
+  },
+  {
+    day: 6,
+    date: '01/28 (四)',
+    pace: '🟡 後半段偏趕（務必分流＋15:30 提早還車！）',
+    paceCls: 'bg-amber-500 text-white',
+    title: '國際通最後補貨 🛍️ Outlet 衝刺・機場退現金返台',
+    hotelId: 'h_resol_naha',
+    routeFlow: '退房寄行李 → 國際通＆塩屋(分組逛) → 午餐(Steak 88/鳥玉) → ASHIBINAA Outlet → 15:30 提早還車(先送老小去機場) → 3F海關確認 → 2F領日圓現金 ✈️',
+    pdfFix: '👴👶 最後一天加上「2026/11 新制機場退現金」千萬別壓線！建議「琉家拉麵（週四休）」改吃 Steak 88 或鳥玉；若長輩小孩不想逛半露天 Outlet，直接先載他們去那霸機場吹暖氣吃飯辦退稅最聰明！',
+    stops: [
+      { time: '09:00', name: '退房＋行李寄放飯店 → 步行 24H 唐吉訶德', type: 'shop', stay: '75 分', placeId: 'donki_kokusai', badges: ['must'], familyTip: '🌟 早上 9 點唐吉訶德免稅櫃檯幾乎免排隊！※「MaxValu 牧志店」在國際通另一頭走 18 分較遠，建議買重直接搭計程車回飯店，或前晚就買完。', note: '記得給店員看「退稅現金日英大字卡」。' },
+      { time: '10:30', name: '國際通商店街 ＆ 塩屋 國際通店（10:00 開）', type: 'shop', stay: '60 分', placeId: 'shioya_kokusai', badges: ['must'], familyTip: '🌟 必去買雪鹽金楚糕＆吃「雪鹽霜淇淋」！小店 10:00 才開，帶長輩逛累可隨時去超商或咖啡店坐。', note: '瓶裝鹽偏重，記得留意託運行李公斤數。' },
+      { time: '11:30', name: '午餐：Steak House 88 / 鳥玉（❌ 琉家週四公休！）', type: 'food', stay: '65 分', placeId: 'steak88_kokusai', badges: ['must'], familyTip: '🌟 PDF 原排「琉家拉麵」今天週四公休！改吃【Steak House 88】100+ 席大桌＋沙拉吧，或回旭橋吃 D1 沒吃到的【鳥玉 泉崎店】，13 人輕鬆吃飽！', note: '吃飽回 Resol 飯店領寄放行李上車。' },
+      { time: '13:20', name: '沖繩 ASHIBINAA Outlet（運動品牌掃貨）', type: 'shop', stay: '100 分', placeId: 'ashibinaa', badges: ['caution','queue'], familyTip: '⚠️ 半露天歐風商場，冬天吹風較冷且走動多。若長輩或小孩累了，強烈建議【14:30 由 1 台車先把長輩、小孩與大行李直送那霸機場 3F】吹暖氣休息！', note: '距 OTS 還車點僅 3 分鐘！Nike/Adidas/NB/ASICS 一次買齊。' },
+      { time: '15:15', name: '🔥 神隊友分流：加油 → 15:30 提早還車 OTS', type: 'move', stay: '45 分', badges: ['must'], familyTip: '🌟 強烈建議提早至 15:30 還車（原訂 17:00 截止，遇新制退現金會超趕）！空車加滿 Regular（紅油槍，留收據）還車後搭接駁車去機場會合。', note: 'OTS 還車點就在 Outlet 旁 3 分鐘。' },
+      { time: '16:15', name: '⚠️ 那霸機場 國際線 3F【託運前海關確認】→ 2F【領現金】', type: 'move', stay: '登機前', badges: ['must','queue'], familyTip: '⏳ 新制機場退稅務必預留 1.5–2 小時！① 先在 3F 刷海關機（或連專用 Wi-Fi 用 VJW）變綠燈才託運 ② 出境後到 2F 候機室 41–42/43B 登機口旁自助機領日圓現金（06:00–21:00）！', note: '領完現金剛好在機場買最後伴手禮，平安返台！' }
+    ],
+    rainPlan: '早上國際通改逛有遮雨頂棚的「平和通／市場本通」與唐吉訶德；下午若大雨，取消半露天 Outlet，直接改逛對面 100% 室內的「iias 沖繩豐崎（1F XEBIO 運動用品）」。',
+    warnings: [
+      'OTS 還車前務必加滿油（紅色油槍 Regular）並保留收據！',
+      '豬肉製品（火腿、豬肉蛋飯糰、含肉塊泡麵）嚴禁帶入境台灣，請在登機前吃完！'
+    ]
+  }
+];
+
+/* ==========================================================================
+   3. 55 處完整離線資料庫（同前版完整收錄）
+   ========================================================================== */
+const PLACES = [
+  // ---------- 📸 觀光 / 賞櫻 / 親子景點 (18) ----------
+  {
+    id:'churaumi', name:'沖繩美麗海水族館', jp:'沖縄美ら海水族館', cat:'spot', reg:'north',
+    tags:['PDF行程','雨備','親子'], lat:26.6943, lng:127.8780, rating:4.7, reviews:64200,
+    hours:'08:30–18:30（最後入館 17:30）｜全年無休', price:'成人 ¥2,180 / 小中學生 ¥710 / 未滿6歲免費',
+    address:'沖縄県国頭郡本部町石川424', phone:'0980-48-3748', mapcode:'553 075 797*74',
+    pros:['「黑潮之海」巨型水槽看鯨鯊與鬼蝠魟震撼無比，雨天照玩','戶外「沖繩劇院」海豚秀完全免費（13:00/15:00/17:00）','無障礙坡道完善，推嬰兒車與長輩散步都非常友善'],
+    cons:['園區超大，只排 1.5 小時絕對逛不完（建議至少 2.5–3 小時）','冬季海豚秀靠海風勢強勁，坐前排小心吹風又噴水','P7 立體停車場最近但中午容易滿位，早到最省腳力']
+  },
+  {
+    id:'kouri_tower', name:'古宇利海洋塔', jp:'古宇利オーシャンタワー', cat:'spot', reg:'north',
+    tags:['PDF行程'], lat:26.6994, lng:128.0235, rating:4.3, reviews:9850,
+    hours:'10:00–18:00（最後入園 17:30）｜⚠️ 非 9 點開門', price:'成人 ¥1,000 / 中高生 ¥500 / 國小以下免費',
+    address:'沖縄県国頭郡今帰仁村古宇利538', phone:'0980-56-1616', mapcode:'485 693 485*14',
+    pros:['自動駕駛高爾夫球車載著賞熱帶花園上山，長輩免走、小朋友超愛','高空 82 公尺 360 度俯瞰「古宇利藍」與筆直跨海大橋','內有世界貝殼博物館與人氣南瓜塔試吃伴手禮店'],
+    cons:['10:00 才開始營業，太早到會吃閉門羹','陰雨天海水顏色灰暗，門票 CP 值會打折扣','頂樓敲鐘區冬天海風大，拍照頭髮容易亂飛']
+  },
+  {
+    id:'kouri_bridge_view', name:'古宇利大橋 南端觀景台', jp:'古宇利大橋 南詰展望所', cat:'spot', reg:'north',
+    tags:['PDF行程'], lat:26.6787, lng:128.0157, rating:4.5, reviews:6120,
+    hours:'24 小時開放｜免費停車', price:'免費',
+    address:'沖縄県名護市済井出', phone:'', mapcode:'485 601 893*55',
+    pros:['拍攝全長 1,960 公尺古宇利大橋與蒂芬妮藍大海的最佳角度','完全免費且附設免費停車場與洗手間，停留 15–20 分剛好','早上時段順光拍照人最少，畫面最乾淨'],
+    cons:['無遮蔽物，下雨或寒流來襲時海風非常刺骨','旺季中午停車場不大，進出屋我地島方向請注意來車','橋面上嚴禁臨停拍照，請務必停好車走人行道']
+  },
+  {
+    id:'yaedake_sakura', name:'八重岳櫻之森公園', jp:'八重岳桜の森公園', cat:'spot', reg:'north',
+    tags:['賞櫻','親子'], lat:26.6345, lng:127.9242, rating:4.4, reviews:2480,
+    hours:'24H 開放｜2027 櫻花祭：01/16(六)–01/31(日)', price:'免費',
+    address:'沖縄県国頭郡本部町並里921', phone:'0980-47-2700', mapcode:'206 830 185*66',
+    pros:['全日本最早盛開的櫻花祭！01/25(一) 平日去正好撞見花期','約 4,000 株桃紅寒緋櫻沿山路綻放，可直接「開車賞櫻」超省長輩腳力','半山腰公園設有大型兒童溜滑梯與寬敞草皮'],
+    cons:['週末例假日上山道路容易大塞車（已幫您排週一！）','山路彎道偏窄，會車時請勿突然急停在路邊拍照','山上氣溫比平地低約 2–3 度且風大，記得加件外套']
+  },
+  {
+    id:'nakijin_sakura', name:'今歸仁城跡（早櫻／世界遺產）', jp:'今帰仁城跡', cat:'spot', reg:'north',
+    tags:['賞櫻'], lat:26.6910, lng:127.9296, rating:4.5, reviews:7890,
+    hours:'08:00–18:00｜2027 夜櫻祭預計 01/30 起', price:'成人 ¥600 / 中高生 ¥450 / 小學生以下免費',
+    address:'沖縄県国頭郡今帰仁村今泊5101', phone:'0980-56-4400', mapcode:'553 081 527*74',
+    pros:['世界文化遺產蜿蜒古城牆配碧海藍天，歷史感十足','距離古宇利別墅僅約 15 分車程，1 月下旬已有早開寒緋櫻','城牆視野極佳，比首里城更幽靜好拍'],
+    cons:['正式點燈夜櫻祭通常 1 月底才開始（1/25 僅白天賞早櫻）','古石階梯高低不平，完全不適合推嬰兒車，長輩需注意防滑','全區戶外無遮雨棚，雨天石板路非常濕滑']
+  },
+  {
+    id:'nago_sakura', name:'名護中央公園（櫻花隧道）', jp:'名護中央公園', cat:'spot', reg:'north',
+    tags:['賞櫻','親子'], lat:26.5924, lng:127.9896, rating:4.3, reviews:1920,
+    hours:'24H 開放｜2027 名護櫻花祭預計 01/30–31', price:'免費',
+    address:'沖縄県名護市名護5511', phone:'0980-53-7530', mapcode:'206 629 190*28',
+    pros:['全園區高達 2 萬株寒緋櫻，是沖繩規模最大的賞櫻勝地','免費入場，山頂展望台可俯瞰名護灣絕景','公園內「天上展望台」旁有大型親子遊戲區'],
+    cons:['1/25 花況約為初開 2–4 成，盛開期落在 1 月底至 2 月初','步道階梯較多，帶長輩建議直接開車到較高處停車場','園區廣大指標偏少，自駕轉彎要看清楚導航']
+  },
+  {
+    id:'yogi_sakura', name:'與儀公園（那霸市區早櫻）', jp:'与儀公園', cat:'spot', reg:'naha',
+    tags:['賞櫻'], lat:26.2089, lng:127.6889, rating:4.0, reviews:2150,
+    hours:'24H 開放｜免費入場', price:'免費',
+    address:'沖縄県那覇市与儀1-1', phone:'098-867-0111', mapcode:'33 127 791*85',
+    pros:['那霸市區沿河畔種植約 400 株寒緋櫻，地勢全平坦好推車','園內展示實體 D51 蒸汽火車頭，小男生會超愛','鄰近國際通與 Resol 飯店，開車約 8 分鐘'],
+    cons:['花期較北部晚，1 月下旬僅零星早開（主祭典在 2 月）','周邊沒有大型免費停車場，需停附近付費停車格','屬於當地社區型公園，規模不如北部賞櫻點壯觀']
+  },
+  {
+    id:'ryukyumura', name:'琉球村', jp:'琉球村', cat:'spot', reg:'central',
+    tags:['PDF行程','親子'], lat:26.4258, lng:127.7848, rating:4.1, reviews:7450,
+    hours:'09:30–17:00（最後入園 16:00）｜全年無休', price:'成人 ¥1,500 / 高中生 ¥1,200 / 小中 ¥600 / 未滿6歲免費',
+    address:'沖縄県国頭郡恩納村山田1130', phone:'098-965-1234', mapcode:'206 033 096*41',
+    pros:['保留百年琉球紅瓦古民家與水牛車，濃濃沖繩傳統風情','免費觀賞熱鬧 Eisa 太鼓舞遊行與三線琴現場演出','免費區「琉球Dome」有屋頂，提供彩繪風獅爺等親子 DIY'],
+    cons:['園區不算大，不參加手作約 1–1.5 小時可逛完','門票 ¥1,500 對只想拍照的旅客來說評價較兩極','若未抓準表演場次時間，園區氣氛會顯得比較冷清']
+  },
+  {
+    id:'american_village', name:'美國村 Depot Island', jp:'美浜タウンリゾート・アメリカンビレッジ', cat:'spot', reg:'central',
+    tags:['PDF行程','親子'], lat:26.3168, lng:127.7579, rating:4.4, reviews:36800,
+    hours:'約 10:00–21:00（依各店不同）｜免費停車', price:'免費入園',
+    address:'沖縄県中頭郡北谷町美浜', phone:'098-926-4455', mapcode:'33 526 360*12',
+    pros:['彩色歐美童話建築＋海濱夕陽，1 月還有超夢幻冬季聖誕風點燈','周邊設有超大免費平面與立體停車場，多車家族超友善','美食、潮牌、古著、伴手禮與海景咖啡選擇極多'],
+    cons:['招牌大摩天輪已拆除改建中，別照舊遊記找摩天輪喔！','屬於開放式露天街區，下雨天在各棟之間移動要撐傘','週六日傍晚周邊 58 號國道與停車場入口較容易塞車']
+  },
+  {
+    id:'naminoue', name:'波上宮', jp:'波上宮', cat:'spot', reg:'naha',
+    tags:['PDF行程'], lat:26.2206, lng:127.6712, rating:4.4, reviews:17600,
+    hours:'境內 24H｜御守授與所 09:00–17:00', price:'免費參拜',
+    address:'沖縄県那覇市若狭1-25-11', phone:'098-868-3697', mapcode:'33 185 023*55',
+    pros:['矗立在珊瑚礁懸崖上的琉球八社之首，朱紅本殿配沙灘必拍','「紅/藍小書包御守」與健康長壽御守是送小孩長輩人氣第一名','距離 Resol 飯店開車僅 5 分鐘，順路極方便'],
+    cons:['⚠️ 停車場極小（不到 20 格），休旅車建議停旁邊波之上海灘收費場','御守授與所 17:00 準時關窗，太晚到只能單純參拜','有階梯，要拍懸崖全景需走 5 分鐘到對面「旭丘公園」大橋上']
+  },
+  {
+    id:'oki_museum', name:'沖繩縣立博物館・美術館', jp:'沖縄県立博物館・美術館 (おきみゅー)', cat:'spot', reg:'naha',
+    tags:['PDF行程','雨備'], lat:26.2266, lng:127.6941, rating:4.4, reviews:4980,
+    hours:'09:00–18:00（五六至 20:00）｜⚠️ 週一公休', price:'博物館常設展 成人 ¥530 / 國中以下免費',
+    address:'沖縄県那覇市おもろまち3-1-1', phone:'098-941-8200', mapcode:'33 188 559*22',
+    pros:['琉球石灰岩古城風清水模外觀超時尚，就在 San-A Main Place 正對面','館內設有免費親子觸摸體驗室，1/24(日) 有開且是頂級雨備','館藏完整介紹沖繩自然生態與琉球王國歷史，票價佛心'],
+    cons:['若遇週一公休（如 1/25）不會開放，請安排週日前往','館內許多展覽以日文為主，建議掃 QR Code 或租語音導覽','只停留 45–60 分鐘會比較走馬看花']
+  },
+  {
+    id:'senagajima', name:'瀨長島 Umikaji Terrace', jp:'瀬長島ウミカジテラス', cat:'spot', reg:'south',
+    tags:['PDF行程'], lat:26.1763, lng:127.6408, rating:4.3, reviews:16400,
+    hours:'10:00–21:00（依各店不同）｜免費停車', price:'免費',
+    address:'沖縄県豊見城市瀬長174-6', phone:'098-851-7446', mapcode:'33 002 602*22',
+    pros:['純白階梯聚落有「沖繩小希臘」美稱，傍晚橘色海景超浪漫','就在那霸機場跑道旁，可近距離震撼拍攝飛機起降','集結幸福鬆餅、親父鮪魚、海景足湯等 40+ 間特色小店'],
+    cons:['全區階梯多、上下坡明顯，推嬰兒車與膝蓋不適長輩較吃力','假日或日落前免費停車場常客滿繞圈','冬季海風非常大且幾乎都是戶外座位，記得保暖']
+  },
+  {
+    id:'dmm_aquarium', name:'DMM Kariyushi 水族館', jp:'DMMかりゆし水族館', cat:'spot', reg:'south',
+    tags:['雨備','親子'], lat:26.1566, lng:127.6505, rating:4.2, reviews:7320,
+    hours:'09:00–20:00（最後入館 19:00）｜全年無休', price:'成人 ¥2,800 / 中高 ¥2,200 / 4歲以上 ¥1,700',
+    address:'沖縄県豊見城市豊崎3-35 (iias旁)', phone:'098-996-4838', mapcode:'232 543 368*05',
+    pros:['緊鄰 iias 沖繩豐崎與 XEBIO，停車免費且 100% 室內最強雨備','結合聲光投影、巨型水母柱與透明玻璃地板，網美拍照極美','可近距離看到樹懶、企鵝、水獺與參加付費餵食體驗'],
+    cons:['整體規模比北部美麗海水族館小很多，約 1.5 小時逛完','成人票價 ¥2,800 偏高，建議提前線上購票省錢','部分展區燈光較暗，需牽好年紀較小的小朋友']
+  },
+  {
+    id:'shurijo', name:'首里城公園（2026正殿重開）', jp:'首里城公園', cat:'spot', reg:'naha',
+    tags:['親子'], lat:26.2170, lng:127.7195, rating:4.3, reviews:25900,
+    hours:'08:30–18:00｜2026/11/23 正殿已完工重新開放', price:'正殿付費區 成人 ¥1,000（建議事前線上預約）',
+    address:'沖縄県那覇市首里金城町1-2', phone:'098-886-2020', mapcode:'33 161 526*66',
+    pros:['2026 年 11 月底全新復興完工的朱紅正殿，2027 年 1 月搶先朝聖！','1 月初至中旬常有傳統新春儀式，居高臨下眺望那霸市景','守禮門與免費外圍公園古色古香非常好拍'],
+    cons:['剛重新開放期間人潮眾多，正殿內部強烈建議提早透過官網預約','園區內有多段石階與斜坡，長輩建議走無障礙推薦路線','地下停車場容量有限，滿位時需排隊等候']
+  },
+  {
+    id:'gyokusendo', name:'沖繩世界文化王國・玉泉洞', jp:'おきなわワールド', cat:'spot', reg:'south',
+    tags:['雨備','親子'], lat:26.1394, lng:127.7503, rating:4.3, reviews:21800,
+    hours:'09:00–17:30（最後入園 16:00）｜全年無休', price:'成人 ¥2,000 / 4–14歲 ¥1,000',
+    address:'沖縄県南城市玉城前川1336', phone:'098-949-7421', mapcode:'232 495 330*28',
+    pros:['日本最大級 890 公尺鐘乳石洞「玉泉洞」，冬暖夏涼且完全不怕雨','距離南城好市多僅 12 分鐘車程，可作為 D5 南部替代景點','免費「超級 EISA 太鼓舞」表演節奏震撼，評價極高'],
+    cons:['鐘乳石洞內潮濕滴水且階梯多，務必穿防滑鞋、禁推嬰兒車','走完洞穴＋園區約需 2.5–3 小時，較耗體力','太鼓舞表演全程禁止拍照錄影']
+  },
+  {
+    id:'junglia', name:'JUNGLIA OKINAWA 叢林亞樂園', jp:'ジャングリア沖縄', cat:'spot', reg:'north',
+    tags:['親子'], lat:26.6476, lng:127.9598, rating:4.2, reviews:5800,
+    hours:'約 10:00–19:30（SPA 至 21:30，依季節調整）', price:'1日券 外國旅客約 ¥8,800 起 / SPA 約 ¥3,080 起',
+    address:'沖縄県国頭郡今帰仁村呉我山553-1', phone:'0980-51-7777', mapcode:'206 862 542*00',
+    pros:['沖繩北部最新超夯恐龍＆叢林冒險主題樂園！','冬季超級推薦附設「SPA JUNGLIA」世界級無邊際天然溫泉','距離古宇利別墅僅 20 分車程，可獨立安排整天'],
+    cons:['熱門設施與熱氣球需搶整理券或加購快速通關，排隊時間長','多數設施為戶外，下雨或強風時部分項目會停駛','門票與停車費（需事前預約）預算較高']
+  },
+  {
+    id:'manzamo', name:'萬座毛', jp:'万座毛', cat:'spot', reg:'central',
+    tags:[], lat:26.5049, lng:127.8502, rating:4.2, reviews:19400,
+    hours:'08:00–19:00（依日落微調）｜免費停車', price:'入園費 ¥100（小學生以下免費）',
+    address:'沖縄県国頭郡恩納村恩納2767', phone:'098-966-8080', mapcode:'206 312 039*17',
+    pros:['經典象鼻岩懸崖海景，全新現代化遊客中心內有餐廳、冷氣與乾淨廁所','環狀步道平坦寬敞約 20 分鐘走完，推車長輩超輕鬆','門票僅 ¥100 日圓銅板價'],
+    cons:['冬天海風大到站不穩，務必拉緊帽子與外套','景點較單一，停留約 30–40 分鐘即結束','下午背光，早上拍象鼻岩海水最藍']
+  },
+  {
+    id:'kadena_road', name:'道之驛 嘉手納（看美軍戰機）', jp:'道の駅かでな', cat:'spot', reg:'central',
+    tags:['親子','雨備'], lat:26.3646, lng:127.7689, rating:4.2, reviews:9200,
+    hours:'09:00–18:00（3F學習室）/ 展望台至 21:00', price:'免費',
+    address:'沖縄県中頭郡嘉手納町屋良1026-3', phone:'098-957-5678', mapcode:'33 740 097*35',
+    pros:['4F 免費展望台直擊美軍嘉手納空軍基地跑道，看 F-15/F-35 起降超震撼','1F 必吃超香起司漢堡與現炸紅芋甜甜圈，價格實惠','翻新後環境明亮舒適，有免費冷暖氣學習展示室'],
+    cons:['戰機起降完全看運氣，週六日通常較少飛行訓練','起飛時引擎音爆極大聲，年幼小朋友建議稍微摀耳朵','琉球村往美國村路上可順停 30 分鐘']
+  },
+
+  // ---------- 🍜 餐廳 / 咖啡甜點 (24) ----------
+  {
+    id:'toritama', name:'鳥與卵的專門店 鳥玉 泉崎店', jp:'鳥と卵の専門店 鳥玉 泉崎店', cat:'food', reg:'naha',
+    tags:['PDF行程'], lat:26.2135, lng:127.6788, rating:4.2, reviews:1180,
+    hours:'11:00–22:00（⚠️ D1 22:02 到會打烊！）', seating:'約 35 席（建議拆桌；可外帶）',
+    address:'沖縄県那覇市泉崎1-17-1', phone:'098-963-9571', mapcode:'33 126 742*71',
+    bookUrl:'https://toritama.com/',
+    pros:['使用沖繩契約農場新鮮雞蛋，招牌「黃金塔塔醬南蠻炸雞」配玉子燒超下飯','距離旭橋兩間住宿飯店步行都只要 4–6 分鐘','定價親民（約 ¥900–¥1,300），炸雞與親子丼小朋友超愛'],
+    cons:['🚨 營業只到 22:00（最後點餐約 21:30），D1 晚班機大機率來不及！','無附設專用停車場，適合住宿旭橋時步行前往','尖峰用餐時間容易客滿，13 人團體需分 3–4 桌']
+  },
+  {
+    id:'tomari_fish', name:'泊港漁市場', jp:'泊いゆまち', cat:'food', reg:'naha',
+    tags:['PDF行程','雨備'], lat:26.2312, lng:127.6844, rating:4.1, reviews:11400,
+    hours:'06:00–18:00｜全年無休（免費停車）', seating:'以立食與少量戶外桌為主（無訂位）',
+    address:'沖縄県那覇市港町1-1-18', phone:'098-868-1096', mapcode:'33 216 115*26',
+    pros:['沖繩在地海鮮批發市場，盒裝厚切鮭魚/鮪魚生魚片只要 ¥500–¥1,000','必吃現烤海膽醬龍蝦、巨無霸甜蝦握壽司與生蠔','有大型免費停車場，D2 取車後往北順路超方便'],
+    cons:['內用座位極少，13 人多半只能立食或拿去戶外區分批吃','熟食與兒童餐點較少，建議搭配飯糰或麵包給小孩','接近下午 3–4 點熱門攤位會陸續收攤，上午來最新鮮']
+  },
+  {
+    id:'hoppepan', name:'hoppepan 手作麵包店', jp:'ホッペパン', cat:'food', reg:'central',
+    tags:['PDF行程'], lat:26.2454, lng:127.7166, rating:4.5, reviews:680,
+    hours:'10:00–19:00｜⚠️ 只開週四・五・六・日（週一～三休）', seating:'純外帶專門店',
+    address:'沖縄県浦添市内間2-10-10', phone:'098-917-2258', mapcode:'33 219 894*64',
+    pros:['🎉 週四～週日限定營業，您 D2 (01/24 週日) 剛好有開！','超酥脆可頌、明太子法國與季節水果丹麥麵包香氣逼人','店內提供貼心回烤加熱服務，有友善坡道'],
+    cons:['⚠️ 門口僅約 3–4 個停車位，多台車請派 2 人下車快速購買','下午 3 點後熱門招牌容易售罄，建議 13:30–14:00 前到','曾有網友回報僅收現金或限制卡別，請備好日圓現金']
+  },
+  {
+    id:'gurume_sushi', name:'迴轉壽司市場 美浜店', jp:'グルメ回転寿司市場 美浜店', cat:'food', reg:'central',
+    tags:['PDF行程','9大4小'], lat:26.3156, lng:127.7595, rating:4.3, reviews:6950,
+    hours:'11:00–14:00、16:30–21:50（週三公休）｜建議16:00抽號', seating:'大型店面（有 4–6 人沙發座，13人拆 2–3 桌最快）',
+    address:'沖縄県中頭郡北谷町美浜2-4-5', phone:'098-926-3222', mapcode:'33 526 489*78',
+    pros:['美國村超高 CP 值排隊名店，沖繩近海漁獲新鮮厚切、平盤便宜','平板點餐有中文介面＋圖片，還有炸雞、薯條、玉子燒小孩超愛','免費大型共用停車場，吃完剛好散步看美國村夕陽'],
+    cons:['晚上 18:00–20:00 常排隊 1–2 小時！務必 16:00 先抽號碼牌','現場抽號後【不可臨時增加人數】，請先算好每桌人數','不可電話/網路訂位，只能現場抽號叫號']
+  },
+  {
+    id:'blueseal_chatan', name:'Blue Seal 北谷店', jp:'ブルーシール 北谷店', cat:'food', reg:'central',
+    tags:['PDF行程'], lat:26.3175, lng:127.7615, rating:4.2, reviews:2180,
+    hours:'11:00–22:00（全年無休）', seating:'約 40 席美式復古內用座',
+    address:'沖縄県中頭郡北谷町美浜1-5-8', phone:'098-936-9659', mapcode:'33 526 520*52',
+    pros:['沖繩代表性美式冰淇淋！門口巨大霓虹甜筒招牌必打卡','招牌「鹽金楚糕」、「紅芋」、「沖繩田芋起司蛋糕」超好吃','除了冰淇淋還有現做可麗餅與熱飲，冬天吃也幸福'],
+    cons:['開車轉進 58 號國道旁停車場時車流量大請小心','假日傍晚結帳排隊人龍較長','甜度偏美式濃郁，不嗜甜長輩推薦「鹽金楚糕」或「香檬雪酪」']
+  },
+  {
+    id:'sinmay_coffee', name:'Sinmay Coffee 生黑糖拿鐵', jp:'The Sinmay / Shinmei Coffee', cat:'food', reg:'north',
+    tags:['PDF行程'], lat:26.6789, lng:127.9711, rating:4.7, reviews:420,
+    hours:'10:00–16:30（L.O. 16:20）｜不定休', seating:'以外帶為主，少量木質景觀座',
+    address:'沖縄県国頭郡今帰仁村玉城292-2', phone:'070-8963-2873', mapcode:'553 057 865*25',
+    pros:['沖繩北部超爆紅飲品！現場「刨刀削整塊生黑糖」入拿鐵超療癒','就在古宇利島開往美麗海水族館的順路上，附設免費停車場','除了咖啡也有不喝咖啡/小孩可喝的黑糖鮮奶與茶飲'],
+    cons:['座位不多，13 人建議直接派代表外帶上車喝比較舒服','飲品現點現刨，一次點 10 杯需耐心等候約 10–15 分鐘','只營業到 16:30，請安排上午前往']
+  },
+  {
+    id:'obanburumai', name:'漁師食堂 大ばんぶる舞 本部店', jp:'漁師食堂 大ばんぶる舞 本部店', cat:'food', reg:'north',
+    tags:['PDF行程','9大4小'], lat:26.6579, lng:127.8891, rating:4.3, reviews:1420,
+    hours:'11:00–16:00（⚠️ 僅供應午餐，售完提早打烊）', seating:'空間寬敞有桌席（約 50+ 席，免費大停車場）',
+    address:'沖縄県国頭郡本部町谷茶29-73', phone:'0980-43-9277', mapcode:'206 857 512*60',
+    pros:['PDF 筆記必點「鰻魚＋整排滿滿甜蝦」浮誇定食，海鮮鮮甜 CP 值炸裂','距離美麗海水族館開車僅 8 分鐘，免費停車格超充裕','也有熟食炸蝦定食、魚湯等選項，適合全家共享'],
+    cons:['僅做午市且【賣完會提早收攤】，建議 11:30 或 14:15 前抵達','12:00–13:30 尖峰時段候位時間較長','無無障礙斜坡設施，部分餐點以自助取餐為主']
+  },
+  {
+    id:'sbux_motobu', name:'星巴克 沖繩本部町店', jp:'スターバックス 沖縄本部町店', cat:'food', reg:'north',
+    tags:['PDF行程','雨備','9大4小'], lat:26.6808, lng:127.8794, rating:4.4, reviews:2350,
+    hours:'07:00–22:00｜全年無休（免費停車）', seating:'兩層樓寬敞座位＋面海露台（好容納13人）',
+    address:'沖縄県国頭郡本部町山川1421-4', phone:'0980-43-9865', mapcode:'553 046 396*22',
+    pros:['坐落於 Hanasaki Marche 商場內，2F 落地窗無敵海景超美','空間大、停車免費、有冷暖氣與 Wi-Fi，13 人午茶比小店舒服太多','隔壁就是知名「豬肉蛋飯糰」本部海景店，可順便吃點心'],
+    cons:['面海第一排熱門沙發位下午常被坐滿','商場停車格在假日中午稍擠','冬季坐二樓戶外露台風很大，長輩建議坐室內']
+  },
+  {
+    id:'matsuda_fruit', name:'Fruit cafe 松田商店', jp:'フルーツカフェ 松田商店', cat:'food', reg:'north',
+    tags:['PDF行程'], lat:26.6458, lng:127.8832, rating:4.6, reviews:390,
+    hours:'09:00–16:00/16:30｜週四公休（D3 週一有開）', seating:'小型景觀店（吧台＋少數桌位，13人太擠）',
+    address:'沖縄県国頭郡本部町健堅127', phone:'0980-43-6005', mapcode:'206 825 692*44',
+    pros:['PDF 照片中「木窗直望瀨底大橋」的超夢幻秘境咖啡館！','新鮮滿滿沖繩水果鬆餅、法式吐司與巴西莓碗顏值與美味兼具','老闆親切、氣氛悠閒不商業化'],
+    cons:['🚨 僅有 4 個停車位且座位極少，13 人不建議前往（優先選星巴克）','🚨 僅收現金（不可刷卡）','下午 16:00 左右打烊，且餐點現做等候時間較長']
+  },
+  {
+    id:'kariju_nago', name:'名護炸雞 カリッジ 名護店', jp:'からあげやカリッジュ 名護店', cat:'food', reg:'north',
+    tags:['PDF行程'], lat:26.6054, lng:127.9718, rating:4.4, reviews:510,
+    hours:'11:00–20:00｜🚨 週一公休（D3 01/25 休！）', seating:'純外帶炸雞專賣店',
+    address:'沖縄県名護市為又479-11', phone:'0980-45-0555', mapcode:'206 686 089*22',
+    pros:['曾獲日本炸雞大賽最高金賞！外皮薄脆、咬下超級爆汁','價格平實大塊，大人小孩都愛不釋手'],
+    cons:['🚨 每週一公休（月曜定休），PDF 排在 D3 01/25(一) 會撲空！','若非常想吃，需改為 D4 01/26(二) 11:00 開門後南下順買','現點現炸約需等 5–10 分鐘，無內用座位']
+  },
+  {
+    id:'panchorina', name:'PANCHORI-NA 麵包店', jp:'パンチョリーナ', cat:'food', reg:'north',
+    tags:['PDF行程'], lat:26.5919, lng:127.9822, rating:4.3, reviews:690,
+    hours:'07:00–19:00（售完止）｜🚨 週日・週一公休', seating:'鄉村風外帶麵包店',
+    address:'沖縄県名護市大中3-1-18', phone:'0980-52-7172', mapcode:'206 628 777*55',
+    pros:['名護超可愛吉卜力鄉村風麵包店，平價選擇高達數十種','早上 07:00 就營業，非常適合【改到 D4 01/26(二) 早上南下順買】！','必買哈密瓜波蘿、咖哩麵包與紅芋奶油麵包'],
+    cons:['🚨 多數情報顯示週日・週一公休，D3 (01/25 一) 別撲空！','傍晚 18:00 後架上麵包幾乎賣光，早上來最讚','店內走道小巧，13 人請派代表下車選購']
+  },
+  {
+    id:'tomizen_nago', name:'蒲田とんかつ 富善（名護）', jp:'蒲田とんかつ 富善', cat:'food', reg:'north',
+    tags:['PDF行程'], lat:26.6058, lng:127.9826, rating:4.5, reviews:310,
+    hours:'13:00–21:00（L.O. 20:00）｜週二休（D3 週一有開）', seating:'約 25–30 席（13人容易拆桌，建議改燒肉王或先訂）',
+    address:'沖縄県名護市大北3-17-7', phone:'0980-43-7810', mapcode:'206 687 424*15',
+    pros:['東京蒲田名門系厚切炸豬排，肉汁飽滿、高麗菜絲與白飯水準極高','週二公休，D3 (01/25 一) 剛好有開！還有炸蝦與唐揚雞定食','營業為下午連續時段，18:00 提早吃晚餐免久候'],
+    cons:['最後點餐 20:00（原 PDF 19:29 到太趕，建議 18:10 到）','店內非超大型餐廳，13 人建議改訂名護燒肉王或 CoCo 壹番屋','停車位有限，客滿時需停周邊']
+  },
+  {
+    id:'coco_nago', name:'CoCo壹番屋 沖繩名護店', jp:'カレーハウスCoCo壱番屋 沖縄名護店', cat:'food', reg:'north',
+    tags:['PDF行程','9大4小'], lat:26.6012, lng:127.9775, rating:3.9, reviews:540,
+    hours:'11:00–22:00（全年無休）｜絕佳晚餐備案', seating:'家庭連鎖店，座位多好停車',
+    address:'沖縄県名護市宮里4-6-10', phone:'0980-51-1255', mapcode:'206 657 254*82',
+    pros:['開到晚上 22:00！名護市區 19:30 後沒東西吃時的最強救星','可客製甜味兒童咖哩與飯量，4 位小朋友絕對掃盤','免費停車場大、有中文菜單，出餐穩定不踩雷'],
+    cons:['味道與台灣 CoCo 壹番屋相近，較無沖繩在地驚喜感','多人同時點炸物配菜時上菜會有時間差','就是求穩求飽的超高容錯備案']
+  },
+  {
+    id:'gordies', name:'Gordie’s 漢堡（北谷）', jp:'ゴーディーズ', cat:'food', reg:'central',
+    tags:['PDF行程'], lat:26.3292, lng:127.7492, rating:4.4, reviews:2680,
+    hours:'11:00–21:00（六日 08:00 起）｜不定休', seating:'約 35 席美式卡座（無訂位，13人易久候）',
+    address:'沖縄県中頭郡北谷町砂辺100-530', phone:'098-926-0234', mapcode:'33 584 795*82',
+    pros:['沖繩百大口碑手工漢堡！炭火直烤純牛肉排香氣爆棚','整棟 1950 年代美式復古裝潢，隨手拍都是電影海報','免費附設停車場，位於北谷砂邊住宅區內很有度假感'],
+    cons:['13 人中午 12 點尖峰容易需候位拆桌（建議改去來客夢吃！）','漢堡份量厚實多汁，小朋友吃容易掉料需多拿紙巾','無法事前訂位']
+  },
+  {
+    id:'crystal_naha', name:'喫茶 くりすたる (Crystal)', jp:'喫茶 くりすたる', cat:'food', reg:'naha',
+    tags:['PDF行程'], lat:26.2163, lng:127.6805, rating:4.2, reviews:460,
+    hours:'08:00–23:00（週日至 17:00）｜第1、3週日休', seating:'懷舊老派喫茶店（約 30 席）',
+    address:'沖縄県那覇市久茂地2-10-12 附近', phone:'098-866-0775', mapcode:'33 156 266*11',
+    pros:['那霸在地人激推的大份量老派喫茶店！','招牌「炸豬排歐姆蛋咖哩」一份像兩人份，只要約 ¥900–¥1,100 CP 值爆表','就在島豚屋久茂地店附近，兩間可彈性二擇一'],
+    cons:['🚨 僅收現金（不可刷卡），無停車場','老式喫茶店環境較懷舊（部分時段留意是否有煙味評價）','份量超級巨無霸，食量小的女生與小孩建議分食']
+  },
+  {
+    id:'shimabutaya', name:'沖繩炸豬排食堂 島豚屋 久茂地店', jp:'沖縄とんかつ食堂 しまぶた屋 久茂地店', cat:'food', reg:'naha',
+    tags:['PDF行程','9大4小'], lat:26.2169, lng:127.6812, rating:4.4, reviews:1620,
+    hours:'11:30–15:00、17:00–23:00｜⚠️ 週三休（D4 週二有開）', seating:'47 席（有桌席／半包廂，可刷卡，強烈建議訂位）',
+    address:'沖縄県那覇市久茂地2-10-20 1F', phone:'098-988-3909', mapcode:'33 156 326*20',
+    bookUrl:'https://okinawa-sinka.jp/shop/okinawa-tonkatsu/',
+    pros:['同時吃得到「超厚切阿古豬炸豬排」與「清甜阿古豬蒸籠涮涮鍋」！','距 Resol 飯店步行約 10 分鐘，晚上可小酌免開車','47 席空間乾淨質感佳，長輩吃清蒸鍋、小孩吃炸豬排人人滿意'],
+    cons:['🚨 週三公休，請務必排在 D4 (01/26 週二) 晚上！','晚餐人氣極高，13 人務必提前上官網或請信用卡秘書訂位','無專屬停車場，需停附近付費場或從飯店步行']
+  },
+  {
+    id:'ichiran_naha', name:'一蘭 那霸國際通店', jp:'一蘭 那覇国際通り店', cat:'food', reg:'naha',
+    tags:['PDF行程'], lat:26.2151, lng:127.6869, rating:4.1, reviews:6450,
+    hours:'10:00–23:00/深夜（依現場公告）｜全年無休', seating:'全數「一人一格」味集中座位（無大桌/無法訂位）',
+    address:'沖縄県那覇市牧志1-2-24 B1F', phone:'098-860-2060', mapcode:'33 157 278*22',
+    pros:['台灣人最愛的穩定天然豚骨湯頭，客製麵條軟硬度與辣度','已改至【D5 晚上從飯店步行】，年輕人想吃最順路！','12 歲以下兒童可透過官方 App 免費兌換兒童拉麵（視最新活動）'],
+    cons:['全為單人隔板座位，非常不適合 2 長輩＋4 小孩同桌照顧','B1 地下室無電梯，推嬰兒車需扛下樓','用餐尖峰常排隊 40–60 分鐘']
+  },
+  {
+    id:'ryuya_ramen', name:'琉家拉麵 國際通本店', jp:'町の麺処 琉家 本店', cat:'food', reg:'naha',
+    tags:['PDF行程'], lat:26.2143, lng:127.6852, rating:4.2, reviews:2310,
+    hours:'11:30–24:00｜🚨 週三・週四公休（D6 休！）', seating:'約 24 席老屋小店（13人必拆桌）',
+    address:'沖縄県那覇市松尾1-6-8', phone:'098-862-3480', mapcode:'33 157 187*60',
+    pros:['國際通巷弄人氣老店，招牌「焦蒜黑麻油豚骨拉麵」香氣濃郁','免費贈送一小碗古早味「黑糖刨冰」解膩，大人小孩都愛','營業到深夜，適合 D4 (01/26 週二) 晚上當晚餐或宵夜！'],
+    cons:['🚨 週三、週四公休！PDF 排在 D6 (01/28 四) 11:00 會直接撲空','11:30 才開門（非 11:00），店內座位偏少走道窄','點餐機多以現金為主，建議備好紙鈔硬幣']
+  },
+  {
+    id:'yakiniku_king', name:'燒肉王 Yakiniku King（那霸/北谷/名護）', jp:'焼肉きんぐ', cat:'food', reg:'naha',
+    tags:['9大4小','親子'], lat:26.2249, lng:127.6908, rating:4.3, reviews:3150,
+    hours:'平日 17:00–23:00 / 六日 11:00–23:00', seating:'超大連鎖店 130+ 席（6人沙發大桌，免費停車，可線上訂位！）',
+    address:'沖縄県那覇市上之屋1-1-1（另有名護店・北谷店）', phone:'098-941-2983', mapcode:'33 188 399*55',
+    bookUrl:'https://www.yakiniku-king.jp/shop/',
+    pros:['13 人【最神親子燒肉吃到飽】！平板點餐＋機器人送餐小孩超嗨','幼稚園以下免費、小學生半價、60歲以上長輩折扣 ¥500','全沖繩那霸、北谷、名護皆有分店，座位超多好訂位'],
+    cons:['肉質屬中上 CP 值路線，非頂級入口即化和牛','熱門晚餐 18:00–20:00 沒訂位現場可能等 1 小時以上','用餐限時 100 分鐘（點餐 80 分鐘）']
+  },
+  {
+    id:'steak88_kokusai', name:'Steak House 88 國際通店', jp:'ステーキハウス88 国際通り店', cat:'food', reg:'naha',
+    tags:['9大4小','親子'], lat:26.2162, lng:127.6884, rating:4.2, reviews:4820,
+    hours:'11:00–22:30｜全年無休（D6 週四有開！）', seating:'100+ 席超寬敞美式卡座（非常適合 13 人，可訂位）',
+    address:'沖縄県那覇市牧志3-1-6 2F', phone:'098-866-3760', mapcode:'33 157 402*74',
+    bookUrl:'https://s88.co.jp/zh-hant/',
+    pros:['沖繩老字號牛排霸主！石垣牛到平價特選牛排選擇超過 20 種','點主餐附自助濃湯、沙拉吧與白飯吃到飽，還有兒童牛排餐','D6 琉家拉麵公休時的最佳國際通 13 人午餐首選！'],
+    cons:['平價款肉質偏紮實，想要軟嫩建議點菲力或石垣牛','國際通店位於 2 樓，需注意長輩上下樓或電梯位置','部分分店加購 Blue Seal 冰淇淋吃到飽需另計費']
+  },
+  {
+    id:'chinuman', name:'島唄三線琴居酒屋 ちぬまん 國際通牧志店', jp:'島唄ライブ居酒屋 結歌/ちぬまん', cat:'food', reg:'naha',
+    tags:['9大4小','親子'], lat:26.2165, lng:127.6891, rating:4.3, reviews:2640,
+    hours:'17:00–23:00｜全年無休', seating:'120+ 席超大日式榻榻米＆掘式暖桌（可訂 13 人連座！）',
+    address:'沖縄県那覇市牧志1-2-26', phone:'098-943-3730', mapcode:'33 157 308*11',
+    bookUrl:'https://www.chinuman.com/',
+    pros:['一邊吃海葡萄、炒苦瓜、阿古豬料理，一邊聽免費現場「三線琴島唄 Live」！','長輩與小朋友會被歡樂互動氣氛感染到一起拍手跳舞','席位超多且有包廂，非常適合 13 人慶功聚餐'],
+    cons:['需另收小菜費 (お通し) 與現場演唱費（約 ¥500/人）','表演時段店內音量較熱鬧，不適合想安靜聊天','務必提前預約舞台附近座位，視野最好']
+  },
+  {
+    id:'ryukyu_ushi', name:'琉球之牛 那霸國際通店', jp:'琉球の牛 那覇国際通り店', cat:'food', reg:'naha',
+    tags:['9大4小'], lat:26.2160, lng:127.6899, rating:4.6, reviews:5380,
+    hours:'17:00–22:30｜全年無休', seating:'80+ 席全半包廂空間（需分 2–3 間相鄰包廂，務必官網搶位）',
+    address:'沖縄県那覇市牧志3-2-3 3F', phone:'098-987-6150', mapcode:'33 157 464*33',
+    bookUrl:'https://www.u-shi.net/',
+    pros:['沖繩最具代表性的頂級縣產和牛燒肉，油花細緻入口即化','全室優雅半包廂隱私性極高，油煙控制良好','提前線上預約免排隊，服務親切有中文菜單'],
+    cons:['單價偏高（成人約 ¥7,000–¥12,000），適合安排一餐奢華大餐','非常搶手！建議出發前 30 天就上官網預訂','不吃牛的小朋友需單點豬肉/雞肉/石鍋拌飯']
+  },
+  {
+    id:'aw_makiminato', name:'A&W 牧港旗艦店', jp:'A&W 牧港店', cat:'food', reg:'central',
+    tags:['9大4小','親子'], lat:26.2662, lng:127.7235, rating:4.3, reviews:6850,
+    hours:'06:00–24:00（得來速24H）｜免費大停車場', seating:'150+ 席＋戶外草皮兒童遊具',
+    address:'沖縄県浦添市牧港4-9-1', phone:'098-876-6081', mapcode:'33 341 537*14',
+    pros:['全日本只有沖繩吃得到！超巨大霓虹美式復古打卡旗艦店','招牌「捲捲薯條」、莫札漢堡與內用「無限續杯麥根沙士」','D2 經過 hoppepan 往美國村就順路在 58 號國道旁！'],
+    cons:['麥根沙士味道類似沙士＋微薄荷，評價很兩極','假日中午車位與點餐區人潮爆滿','炸物偏美式重口味']
+  },
+  {
+    id:'jojoen_dfs', name:'敘敘苑 沖繩 DFS 店', jp:'叙々苑 沖縄おもろまち店', cat:'food', reg:'naha',
+    tags:['9大4小'], lat:26.2243, lng:127.6948, rating:4.4, reviews:2190,
+    hours:'11:30–22:30｜午間套餐超划算', seating:'100+ 席高雅大空間（含免費大型停車場，可線上訂位）',
+    address:'沖縄県那覇市おもろまち4-1 (T廣場3F)', phone:'098-941-2989', mapcode:'33 188 299*11',
+    bookUrl:'https://www.jojoen.co.jp/shop/jojoen/omoromachi/',
+    pros:['商業午餐套餐 ¥3,000 起就能享受頂級敘敘苑和牛與經典芝麻沙拉','就在新都心 DFS T 廣場內，鄰近 Main Place 與 Sports Depo','服務水準極高，備有兒童餐具與寬敞沙發座'],
+    cons:['晚餐單點價格昂貴，強烈推薦吃平日午間套餐','人氣高，13 人團體需提早一個月訂位','逛完 DFS 若買精品免稅須至那霸機場提貨']
+  },
+
+  // ---------- 🛍️ 購物 / 運動用品 / 超市 (13) ----------
+  {
+    id:'san_a_main', name:'San-A 那霸 Main Place', jp:'サンエー那覇メインプレイス', cat:'shop', reg:'naha',
+    tags:['PDF行程','雨備'], lat:26.2248, lng:127.6957, rating:4.2, reviews:9650,
+    hours:'09:00–22:00（餐廳至 22:00）｜免費大停車場', price:'滿未稅 ¥5,000 可退稅',
+    address:'沖縄県那覇市おもろまち4-4-9', phone:'098-951-3300', mapcode:'33 188 559*55',
+    pros:['那霸市區最受在地人喜愛的百貨！超好逛大超市、無印、Francfranc、EDION 電器','1F 有和風亭、大戶屋等多間大座位家庭餐廳，非常適合帶長輩小孩','就在沖繩縣立博物館正對面、Sports Depo 旁邊，停車完全免費'],
+    cons:['週末下午停車場排隊進場略花時間','日系平價潮牌選擇比來客夢/PARCO CITY 略少','退稅櫃檯在固定樓層，結帳前記得確認能否機場領現金']
+  },
+  {
+    id:'aeon_rycom', name:'AEON MALL 沖繩來客夢', jp:'イオンモール沖縄ライカム', cat:'shop', reg:'central',
+    tags:['PDF行程','運動用品','雨備'], lat:26.3143, lng:127.7962, rating:4.3, reviews:22400,
+    hours:'10:00–22:00（AEON超市 08:00 起）｜免費停車 4,000 格', price:'多數品牌支援退稅',
+    address:'沖縄県中頭郡北中城村ライカム1', phone:'098-930-0425', mapcode:'33 530 406*45',
+    pros:['沖繩最大級購物中心！1F 超大免費海水魚缸＋沖繩唯一【寶可夢中心】','運動用品齊全：Nike、ABC-MART GRAND STAGE、Sports Authority、Mont-bell','超巨型美食街與壽司郎/藏壽司，13 人用餐逛街首選雨備'],
+    cons:['佔地極廣，只排 1 小時根本走不到三分之一（已幫您拉長至 3h！）','逛久非常耗腳力，1F 服務台可免費借兒童推車','各店家退稅規則不同，部分為集中櫃檯、部分為單店辦理']
+  },
+  {
+    id:'costco_nanjo', name:'好市多 沖繩南城倉庫店', jp:'コストコ 沖縄南城倉庫店', cat:'shop', reg:'south',
+    tags:['PDF行程','雨備'], lat:26.1695, lng:127.7753, rating:4.1, reviews:3850,
+    hours:'10:00–20:00（加油站 08:30–20:00）｜⚠️ 非 9:30 開', price:'❌ 不提供觀光客退稅',
+    address:'沖縄県南城市つきしろIC南1街区1', phone:'0570-200-800', mapcode:'232 559 138*11',
+    pros:['沖繩唯一好市多！日圓匯率加持，日本限定零食/藥妝/日用品超便宜','持「台灣好市多會員卡」全球通用直接入場；加油站油價超殺','熟食區超大熱狗汽水只要 ¥180，北海道霜淇淋必吃！'],
+    cons:['🚨 結帳【只收 Mastercard 信用卡或日圓現金】，VISA/JCB 刷不過！','⚠️ 全館無提供退稅服務；大份量包裝小心行李箱塞爆','肉類熟食（如烤雞、培根）務必在沖繩吃完，絕不可帶回台灣']
+  },
+  {
+    id:'iias_toyosaki', name:'iias 沖繩豐崎', jp:'イーアス沖縄豊崎', cat:'shop', reg:'south',
+    tags:['PDF行程','運動用品','雨備'], lat:26.1564, lng:127.6512, rating:4.2, reviews:11800,
+    hours:'店舖 10:00–21:00 / 超市 09:00–22:00｜免費停車', price:'2F 設有 Tax-free 櫃檯',
+    address:'沖縄県豊見城市豊崎3-35', phone:'098-840-6900', mapcode:'232 543 368*05',
+    pros:['緊鄰 DMM 水族館、3F Little Universe 微縮樂園與美麗 SUN 海灘','1F 直接進駐超大間【SUPER SPORTS XEBIO】運動用品＋Bic Camera＋LOFT＋西松屋','距離 ASHIBINAA Outlet 與 OTS 還車點僅 3 分鐘，排在 D5 超順！'],
+    cons:['服飾精品品牌較少，偏向親子娛樂、運動與生活雜貨','假日海景美食街窗邊位較搶手','商場長條形設計，記得記好車子停在哪一區出口']
+  },
+  {
+    id:'xebio_toyosaki', name:'SUPER SPORTS XEBIO（iias 豐崎 1F）', jp:'スーパースポーツゼビオ イーアス沖縄豊崎店', cat:'shop', reg:'south',
+    tags:['運動用品','雨備'], lat:26.1562, lng:127.6516, rating:4.3, reviews:480,
+    hours:'10:00–21:00｜全年無休（免費停車）', price:'支援免稅（請確認是否退現金）',
+    address:'沖縄県豊見城市豊崎3-35 iias 1F', phone:'098-996-1439', mapcode:'232 543 368*05',
+    pros:['網路激推必逛的大型體育用品量販店！跑鞋、籃球鞋、羽網球、棒球裝備超齊全','ASICS、Mizuno、HOKA、On、Nike、North Face 日版款式多且常有特價','就在 D5 行程的 iias 沖繩豐崎 1F，完全免多跑一趟！'],
+    cons:['熱門鞋款黃金尺碼（26–28cm）特價區有時缺號','退稅手續需至指定櫃檯辦理，建議預留 15 分鐘','過季折扣深度有時不如隔壁 Outlet，但【新款與專業度】完勝']
+  },
+  {
+    id:'ashibinaa', name:'沖繩 ASHIBINAA Outlet', jp:'沖縄アウトレットモール あしびなー', cat:'shop', reg:'south',
+    tags:['PDF行程','運動用品'], lat:26.1592, lng:127.6565, rating:4.0, reviews:17500,
+    hours:'10:00–20:00｜免費大停車場', price:'多數運動品牌可退稅＋服務台領優惠券',
+    address:'沖縄県豊見城市豊崎1-188', phone:'098-891-6000', mapcode:'232 544 452*22',
+    pros:['運動品牌超級集中！Adidas、Nike、New Balance、ASICS、PUMA、UA、SKECHERS 買到手軟','距離 OTS 臨空豐崎還車點開車只要【3 分鐘】，D6 壓軸掃貨神點','逛前先到服務台憑護照換取額外折價券（部分店滿額再 9 折）'],
+    cons:['為半露天歐風廣場，下大雨或冬天吹冷風時走動較冷','餐廳選擇不多，建議吃飽再來專心逛街','Nike / Coach 等夯店假日結帳偶爾需排隊，D6 請抓好還車時間！']
+  },
+  {
+    id:'sports_depo_naha', name:'Sports Depo 那霸新都心店', jp:'スポーツデポ 天久店', cat:'shop', reg:'naha',
+    tags:['運動用品','雨備'], lat:26.2289, lng:127.6889, rating:4.2, reviews:1180,
+    hours:'10:00–21:00｜全年無休（免費停車）', price:'支援觀光客免稅',
+    address:'沖縄県那覇市天久1-2-1（天久樂市內）', phone:'098-941-3761', mapcode:'33 217 446*33',
+    pros:['那霸市區最大獨立體育量販店！同區還有 Uniqlo、無印、大國藥妝與西松屋','日本 Mizuno/ASICS 棒球手套、跑鞋、足球衣與童鞋尺碼非常齊全','D2 泊港漁市場開過去只要 3 分鐘！'],
+    cons:['假日天久樂市平面停車場容易客滿，請開上屋頂層','結帳櫃檯免稅作業偶爾較慢，記得帶護照正本','屬於專業運動量販風格，無奢華裝潢']
+  },
+  {
+    id:'kokusai_st', name:'國際通商店街', jp:'国際通り', cat:'shop', reg:'naha',
+    tags:['PDF行程'], lat:26.2156, lng:127.6860, rating:4.2, reviews:31200,
+    hours:'多數商店 10:00–22:00（⚠️ D6 別 9 點逛小店）', price:'免費逛街',
+    address:'沖縄県那覇市久茂地～牧志', phone:'098-863-2755', mapcode:'33 157 248*22',
+    pros:['全長 1.6 公里「奇蹟的一英里」，伴手禮、紅芋塔、風獅爺、藥妝一次買齊','距離 Resol Trinity Naha 步行約 10 分鐘，晚上輕鬆散步','巷內「平和通／市場本通」有遮雨頂棚，下雨照逛'],
+    cons:['🚨 每週日 12:00–18:00 封街（D2 開車勿闖入！）','伴手禮大多數 10:00 才開門，太早只剩 24H 店可逛','同款伴手禮各店價格大同小異，不用花體力每間比價']
+  },
+  {
+    id:'donki_kokusai', name:'唐吉訶德 國際通店（24H）', jp:'ドン・キホーテ 国際通り店', cat:'shop', reg:'naha',
+    tags:['PDF行程','雨備'], lat:26.2150, lng:127.6881, rating:3.9, reviews:14600,
+    hours:'24 小時營業｜全年無休', price:'支援免稅＋可用官方電子折價券（最高 5–7%）',
+    address:'沖縄県那覇市松尾2-8-19', phone:'0570-076-511', mapcode:'33 157 313*55',
+    pros:['24 小時營業！早上 9 點或深夜 11 點去買完全不用排退稅','B1–4F 一網打盡藥妝、沖繩伴手禮、玩具、行李箱與零食','位置就在國際通正中心、市場本通入口旁'],
+    cons:['晚上 19:00–22:30 免稅結帳常大排長龍（30–60 分鐘）','走道非常擁擠狹窄，強烈不建議推嬰兒車進店','無免費停車場；新制若選機場【退現金】仍會扣現金手續費']
+  },
+  {
+    id:'maxvalu_makishi', name:'MaxValu 牧志店（24H 超市）', jp:'マックスバリュ 牧志店', cat:'shop', reg:'naha',
+    tags:['PDF行程','雨備'], lat:26.2175, lng:127.6929, rating:4.1, reviews:3920,
+    hours:'24 小時營業｜全年無休', price:'付費停車場（滿額折抵）',
+    address:'沖縄県那覇市牧志2-10-1', phone:'098-860-5590', mapcode:'33 158 580*44',
+    pros:['24H 營業的 AEON 旗下大型超市，買草莓、泡麵、茶包、調味料比伴手禮店便宜超多','就在單軌牧志站旁，逛完國際通順路補貨','熟食便當、壽司與夜間半價貼紙超好挖寶'],
+    cons:['距離 Resol 飯店較遠（國際通另一端，步行約 18 分鐘，買重建議搭計程車回飯店）','僅部分品項/時段支援免稅，零食拆開吃就別免稅','收銀台尖峰時段需排隊']
+  },
+  {
+    id:'shioya_kokusai', name:'塩屋 國際通店（雪鹽霜淇淋）', jp:'塩屋（まーすやー）国際通り店', cat:'shop', reg:'naha',
+    tags:['PDF行程'], lat:26.2165, lng:127.6897, rating:4.3, reviews:2450,
+    hours:'10:00–21:00｜全年無休', price:'滿未稅 ¥5,000 可退稅',
+    address:'沖縄県那覇市久茂地3-3-16（或松尾店）', phone:'098-860-6405', mapcode:'33 157 434*11',
+    pros:['集結日本與沖繩數百種特色海鹽！柚子鹽、蒜鹽、牛排鹽送長輩零失誤','必吃招牌「雪鹽霜淇淋」，免費任撒扶桑花鹽、抹茶鹽、可可鹽、島辣椒鹽','熱門雪鹽夾心餅「ばりん/雪鹽金楚糕」一站買齊'],
+    cons:['10:00 才開門，別太早過去','瓶裝海鹽重量非常沉，大批採買請注意託運行李限重','內用座位極少，霜淇淋多為站著吃']
+  },
+  {
+    id:'big_express_motobu', name:'BIG EXPRESS 本部店（超市）', jp:'ザ・ビッグエクスプレス もとぶ店', cat:'shop', reg:'north',
+    tags:['PDF行程','雨備'], lat:26.6475, lng:127.8878, rating:4.1, reviews:1120,
+    hours:'08:00–23:00｜免費大停車場', price:'超平價在地超市',
+    address:'沖縄県国頭郡本部町大浜851-1', phone:'0980-47-6111', mapcode:'206 826 575*22',
+    pros:['AEON 旗下「低價量販」超市，飲料、啤酒、水果、早餐麵包超便宜！','D3 傍晚離開本部回名護/古宇利順路補給，同區還有藥妝與百元店','門口停車位超多，旁邊就能順便拍瀨底大橋夕陽'],
+    cons:['多數無外國人免稅，適合買在古宇利別墅吃喝的補給品','熟食種類傍晚 6 點後熱門款容易被掃光','自備環保袋（塑膠袋需付費）']
+  },
+  {
+    id:'parco_city', name:'San-A 浦添西海岸 PARCO CITY', jp:'サンエー浦添西海岸 PARCO CITY', cat:'shop', reg:'central',
+    tags:['運動用品','雨備'], lat:26.2623, lng:127.6987, rating:4.4, reviews:15200,
+    hours:'10:00–22:00｜免費停車 4,000 格', price:'多數專櫃支援退稅',
+    address:'沖縄県浦添市西洲3-1-1', phone:'098-871-1120', mapcode:'33 339 276*14',
+    pros:['沖繩最新最美無敵海景百貨！2F 超長海景美食街邊看藍海邊吃敘敘苑/一風堂','運動與親子品牌超強：Akachan 本舖（阿卡將）、Sports 專櫃、New Balance、Uniqlo、GU、ZARA','若 D2 或 D4 下大雨，這裡絕對是 13 人最舒適的頂級雨備！'],
+    cons:['週末下午往返那霸的臨海道路容易塞車','品牌多達 250 家，沒鎖定目標容易走到鐵腿','各專櫃退稅地點分散，結帳前先確認']
+  }
+];
+
+/* ==========================================================================
+   4. 離線時段人潮預測模型（09:00 ~ 21:00 共 13 小時，強度 10~100）
+   ========================================================================== */
+const CROWD_OVERRIDES = {
+  // 09,10,11,12,13,14,15,16,17,18,19,20,21
+  churaumi:       { bars:[25,55,80,90,95,88,75,55,35,10, 0, 0, 0], tip:'11:30–14:30 為團客＋海豚秀最擁擠尖峰；10:00 前或 15:30 後逛黑潮之海最舒服。' },
+  gurume_sushi:   { bars:[ 0, 0,65,95,85,15,10,55,85,100,100,80,45], tip:'18:00–20:00 必排 1–2 小時！最神時段為「16:00 現場抽號、16:30 第一輪開吃」。' },
+  obanburumai:    { bars:[ 0, 0,65,100,95,70,45, 0, 0, 0, 0, 0, 0], tip:'12:00–13:30 排隊最長；建議 11:25 提早吃或 14:15 離峰吃（但須留意熱門海鮮可能售罄）。' },
+  ichiran_naha:   { bars:[ 0,30,55,85,80,55,50,60,85,100,100,95,85], tip:'晚餐 18:00–21:30 常排 45–60 分鐘；避開尖峰可 15:00 或 22:00 後去。' },
+  donki_kokusai:  { bars:[20,30,45,55,60,65,70,75,85,95,100,95,85], tip:'早上 09:00–11:00 免稅結帳幾乎免排隊！晚上 19:00–22:00 人潮爆滿最擠。' },
+  costco_nanjo:   { bars:[ 0,60,80,90,85,75,70,65,55,45, 0, 0, 0], tip:'10:00 剛開門與 18:00 後最順；平日 11:30–14:00 結帳與熟食區人較多。' },
+  senagajima:     { bars:[ 0,25,45,65,70,75,85,95,90,65,45,25, 0], tip:'日落前 16:00–18:00 人潮與停車位最滿；建議 15:00 左右先到較好停車。' },
+  aeon_rycom:     { bars:[ 0,35,55,80,85,80,75,70,75,80,65,40, 0], tip:'美食街 12:00–13:30 較滿，建議 11:45 先找位；商場極大逛街動線依然舒服。' },
+  ashibinaa:      { bars:[ 0,35,55,70,75,80,75,65,55,45, 0, 0, 0], tip:'下午 14:00–16:00 團體客最多，Nike/Coach 結帳稍等，D6 請預留還車緩衝。' },
+  tomari_fish:    { bars:[55,75,90,95,75,50,30,15, 0, 0, 0, 0, 0], tip:'11:00–13:00 生魚片立食區人最多；上午 09:30–10:30 最新鮮好挑。' },
+  american_village:{ bars:[ 0,25,40,55,60,65,75,90,95,85,70,45, 0], tip:'16:30–19:00 看夕陽與點燈人潮最多，停車場極大不用怕沒車位。' }
+};
+const DEFAULT_CROWD = {
+  spot: { bars:[30,50,70,75,80,75,65,50,30,15, 0, 0, 0], tip:'景點通常 11:00–15:00 人潮最多，早上剛開門或 15:30 後拍照最乾淨！' },
+  food: { bars:[ 0,15,55,95,85,40,25,35,75,95,90,60,30], tip:'用餐尖峰 12:00–13:30 與 18:00–20:00 最易候位；13 人建議提早半小時或預約。' },
+  shop: { bars:[15,35,50,65,70,75,75,70,75,80,65,40,20], tip:'商場週末下午與晚餐時段人較多，早上 10:00 剛開門逛起來最輕鬆！' }
+};
+
+function getOkinawaNow() {
+  // 日本沖繩固定 UTC+9
+  const now = new Date();
+  const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+  return new Date(utcMs + 9 * 3600000);
+}
+function getCrowdInfo(place) {
+  const jst = getOkinawaNow();
+  const hr = jst.getHours();
+  const isWknd = jst.getDay() === 0 || jst.getDay() === 6;
+  const profile = CROWD_OVERRIDES[place.id] || DEFAULT_CROWD[place.cat] || DEFAULT_CROWD.spot;
+  const idx = hr - 9;
+  let val = (idx >= 0 && idx < profile.bars.length) ? profile.bars[idx] : 10;
+  if (isWknd && val > 0) val = Math.min(100, Math.round(val * 1.15));
+
+  let badge = { label: '🟢 離峰/人少', cls: 'bg-emerald-100 text-emerald-800' };
+  if (val === 0) badge = { label: '🌙 非尖峰/休息', cls: 'bg-slate-200 text-slate-700' };
+  else if (val >= 85) badge = { label: '🔴 尖峰易排隊', cls: 'bg-rose-100 text-rose-800' };
+  else if (val >= 60) badge = { label: '🟠 人潮偏多', cls: 'bg-amber-100 text-amber-800' };
+  else if (val >= 35) badge = { label: '🟡 人潮適中', cls: 'bg-sky-100 text-sky-800' };
+
+  return { hr, isWknd, jst, val, bars: profile.bars, tip: profile.tip, badge };
+}
+
+/* ==========================================================================
+   5. 退稅檢核表資料
+   ========================================================================== */
+const TAX_CHECKLIST = [
+  {
+    stage: '階段 1｜出發前準備',
+    items: [
+      { id: 't1', text: '註冊 Visit Japan Web（VJW），決定全家人「集中哪 1–2 位大人護照」辦理退稅。' },
+      { id: 't2', text: '預留 1–2 咖好開的行李箱當作「退稅專用箱」，備妥退稅夾鏈袋收好所有收據。' }
+    ]
+  },
+  {
+    stage: '階段 2｜沖繩商店購物時',
+    items: [
+      { id: 't3', text: '出示「日英雙語大字卡」，確認店家是否支援那霸機場【領現金（Self Tax Refund）】。' },
+      { id: 't4', text: '出示【護照正本】，同店同日單筆未稅滿 ¥5,000，先支付「含稅全額」。' },
+      { id: 't5', text: '收好店家給的免稅明細單（若為限信用卡退款店家，記得掃 QR Code 綁卡）。' },
+      { id: 't6', text: '打算退稅的零食、藥妝等消耗品【在沖繩境內絕不拆封使用】！' }
+    ]
+  },
+  {
+    stage: '階段 3｜01/28(四) 那霸機場領現金',
+    items: [
+      { id: 't7', text: '建議 15:30 提早還車（或先送長輩小孩＋行李直達國際線 3F），預留充足時間。' },
+      { id: 't8', text: '⚠️【託運前】先在國際線 3F 刷海關申報機（或連專用 Wi-Fi 用 VJW 點 Confirm）。' },
+      { id: 't9', text: '確認全數顯示 🟢 Completed 才託運！（🔴 紅燈請帶護照＋明細＋商品去 3F 海關櫃檯查驗）。' },
+      { id: 't10', text: '過安檢出境後，到國際線 2F 候機室【41–42 / 43B 登機口旁】自助機領日圓現金！（06:00–21:00）' }
+    ]
+  }
+];
+
+/* ==========================================================================
+   6. 全域狀態管理
+   ========================================================================== */
+let state = {
+  mainTab: 'itinerary',
+  selectedDay: 'all',
+  mustOnly: false,
+  hotelId: localStorage.getItem('oki_hotel_id') || 'h_living_inn',
+  customHotels: JSON.parse(localStorage.getItem('oki_custom_hotels') || '[]'),
+  category: 'all',
+  region: 'all',
+  topic: '',
+  search: '',
+  sort: 'distance_asc',
+  onlyBookmarks: false,
+  bookmarks: JSON.parse(localStorage.getItem('oki_bookmarks') || '[]'),
+  crowdLogs: JSON.parse(localStorage.getItem('oki_crowd_logs') || '{}'),
+  fontXL: localStorage.getItem('oki_font_xl') !== 'false',
+  taxRate: 0.10,
+  taxFeeRate: 0.025,
+  taxChecks: JSON.parse(localStorage.getItem('oki_tax_checks') || '{}')
+};
+
+let activeCrowdPlaceId = null;
+let wheelItems = [];
+let wheelAngle = 0;
+let isSpinning = false;
+let currentWinner = null;
+const WHEEL_COLORS = ['#0284c7','#f59e0b','#10b981','#e11d48','#6366f1','#14b8a6','#ea580c','#8b5cf6','#0ea5e9','#d97706','#059669','#ec4899'];
+
+/* ==========================================================================
+   7. 工具函式
+   ========================================================================== */
+function getAllHotels() { return [...MY_HOTELS, ...state.customHotels]; }
+function getCurrentHotel() { return getAllHotels().find(h => h.id === state.hotelId) || MY_HOTELS[0]; }
+function calcDistanceKm(lat1, lon1, lat2, lon2) {
+  const R = 6371;
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLon = (lon2 - lon1) * Math.PI / 180;
+  const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180) * Math.cos(lat2*Math.PI/180) * Math.sin(dLon/2)**2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+function estimateDriveMin(km) {
+  const roadKm = km * 1.28;
+  const mins = Math.max(3, Math.round((roadKm / (km > 25 ? 52 : 30)) * 60));
+  return mins >= 60 ? `${Math.floor(mins/60)}時${mins%60}分` : `${mins}分`;
+}
+function getMapUrl(query, lat, lng) {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}&center=${lat},${lng}`;
+}
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('toast-show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('toast-show'), 2200);
+}
+function copyToClipboard(text, label) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, 99999);
+    document.execCommand('copy'); document.body.removeChild(ta);
+    showToast(`✅ 已複製${label}：${text}`);
+  } catch (e) { showToast(`請手動複製：${text}`); }
+}
+
+let audioCtx = null;
+function playTickSound() {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(780, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(260, audioCtx.currentTime + 0.03);
+    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.035);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + 0.04);
+  } catch (e) {}
+}
+function playWinSound() {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime + i * 0.09);
+      gain.gain.setValueAtTime(0.11, audioCtx.currentTime + i * 0.09);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i * 0.09 + 0.35);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(audioCtx.currentTime + i * 0.09);
+      osc.stop(audioCtx.currentTime + i * 0.09 + 0.36);
+    });
+  } catch (e) {}
+}
+
+/* ==========================================================================
+   8. 📡 省流量即時人潮查詢 Modal
+   ========================================================================== */
+function openCrowdModal(placeId) {
+  const p = PLACES.find(x => x.id === placeId);
+  if (!p) return;
+  activeCrowdPlaceId = placeId;
+  const info = getCrowdInfo(p);
+  const hh = String(info.jst.getHours()).padStart(2, '0');
+  const mm = String(info.jst.getMinutes()).padStart(2, '0');
+  const wk = ['日','一','二','三','四','五','六'][info.jst.getDay()];
+
+  document.getElementById('crowd-place-name').textContent = p.name;
+  document.getElementById('crowd-jst-time').textContent = `沖繩當地時間：週${wk} ${hh}:${mm}（JST）`;
+
+  const badgeEl = document.getElementById('crowd-now-badge');
+  badgeEl.textContent = info.badge.label;
+  badgeEl.className = `px-2.5 py-0.5 rounded-full text-xs font-black ${info.badge.cls}`;
+
+  // 繪製 09~21 時長條圖
+  const barsEl = document.getElementById('crowd-bars');
+  barsEl.innerHTML = info.bars.map((v, i) => {
+    const barHour = 9 + i;
+    const isNow = barHour === info.hr;
+    const hPct = Math.max(8, v);
+    const barColor = isNow ? 'bg-rose-500 ring-2 ring-rose-300' : (v >= 80 ? 'bg-amber-400' : 'bg-sky-400');
+    return `
+      <div class="flex-1 flex flex-col items-center justify-end h-full">
+        ${isNow ? '<span class="text-[9px] font-black text-rose-600 mb-0.5">現在</span>' : ''}
+        <div class="w-full rounded-t-md transition-all ${barColor}" style="height:${hPct}%" title="${barHour}:00 預估人潮 ${v}%"></div>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('crowd-advice-text').textContent = `💡 排隊攻略：${info.tip}`;
+
+  // 單次查詢 Google 網頁（載入最輕、直接出現 Google 知識面板熱門時段）
+  document.getElementById('crowd-google-search-link').href =
+    `https://www.google.com/search?q=${encodeURIComponent(p.jp + ' 混雑状況')}`;
+  document.getElementById('crowd-google-maps-link').href =
+    getMapUrl(p.jp + ' ' + p.address, p.lat, p.lng);
+
+  renderCrowdSavedNote();
+  document.getElementById('crowd-modal').classList.remove('hidden');
+}
+function closeCrowdModal() {
+  document.getElementById('crowd-modal').classList.add('hidden');
+}
+function saveCrowdLog(statusText) {
+  if (!activeCrowdPlaceId) return;
+  const jst = getOkinawaNow();
+  const t = `${String(jst.getHours()).padStart(2,'0')}:${String(jst.getMinutes()).padStart(2,'0')}`;
+  state.crowdLogs[activeCrowdPlaceId] = { text: statusText, time: t };
+  localStorage.setItem('oki_crowd_logs', JSON.stringify(state.crowdLogs));
+  renderCrowdSavedNote();
+  showToast(`📝 已記錄現場人潮：${statusText}`);
+}
+function renderCrowdSavedNote() {
+  const el = document.getElementById('crowd-saved-note');
+  const rec = activeCrowdPlaceId ? state.crowdLogs[activeCrowdPlaceId] : null;
+  if (rec) {
+    el.textContent = `📌 家人最新回報（${rec.time}）：${rec.text}`;
+    el.classList.remove('hidden');
+  } else {
+    el.classList.add('hidden');
+  }
+}
+
+/* ==========================================================================
+   9. 字體與分頁控制
+   ========================================================================== */
+function applyFontMode() {
+  const html = document.documentElement;
+  const label = document.getElementById('font-toggle-label');
+  if (state.fontXL) {
+    html.classList.add('font-xl-mode'); html.classList.remove('font-normal-mode');
+    label.textContent = '特大字';
+  } else {
+    html.classList.remove('font-xl-mode'); html.classList.add('font-normal-mode');
+    label.textContent = '標準字';
+  }
+}
+function toggleFontSize() {
+  state.fontXL = !state.fontXL;
+  localStorage.setItem('oki_font_xl', state.fontXL);
+  applyFontMode();
+  showToast(state.fontXL ? '🔤 已切換為「特大字體」' : '🔤 已切換為「標準字體」');
+}
+function togglePaceBox() {
+  const hidden = document.getElementById('pace-details').classList.toggle('hidden');
+  document.getElementById('pace-toggle-btn').textContent = hidden ? '展開 ▼' : '收合 ▲';
+}
+function toggleAuditBox() {
+  const hidden = document.getElementById('audit-details').classList.toggle('hidden');
+  document.getElementById('audit-toggle-btn').textContent = hidden ? '展開 ▼' : '收合 ▲';
+}
+function switchMainTab(tab) {
+  state.mainTab = tab;
+  if (tab !== 'explore') state.onlyBookmarks = false;
+  ['itinerary', 'explore', 'tax'].forEach(t => {
+    document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+    document.getElementById(`tab-btn-${t}`).className = t === tab
+      ? 'py-2 px-1.5 rounded-xl text-sm font-black transition bg-sky-600 text-white shadow-sm'
+      : 'py-2 px-1.5 rounded-xl text-sm font-black transition text-slate-600';
+    document.getElementById(`mnav-${t}`).className = t === tab
+      ? 'flex flex-col items-center text-sky-600 text-xs font-black py-1 px-2'
+      : 'flex flex-col items-center text-slate-500 text-xs font-bold py-1 px-2';
+  });
+  document.getElementById('mnav-bookmark').className = state.onlyBookmarks
+    ? 'flex flex-col items-center text-rose-500 text-xs font-black py-1 px-2'
+    : 'flex flex-col items-center text-slate-500 text-xs font-bold py-1 px-2';
+  if (tab === 'explore') renderCards();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function openBookmarksTab() {
+  state.onlyBookmarks = !state.onlyBookmarks;
+  if (state.onlyBookmarks) {
+    state.mainTab = 'explore';
+    ['itinerary', 'explore', 'tax'].forEach(t => document.getElementById(`view-${t}`).classList.toggle('hidden', t !== 'explore'));
+    renderCards();
+    showToast(`❤️ 顯示口袋名單（${state.bookmarks.length} 處）`);
+  } else { renderCards(); }
+  document.getElementById('mnav-bookmark').className = state.onlyBookmarks
+    ? 'flex flex-col items-center text-rose-500 text-xs font-black py-1 px-2'
+    : 'flex flex-col items-center text-slate-500 text-xs font-bold py-1 px-2';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ==========================================================================
+   10. 渲染分頁 1：住宿飯店 & 6 天行程（含長輩小孩適合度標註）
+   ========================================================================== */
+function renderMyHotels() {
+  document.getElementById('my-hotels-grid').innerHTML = MY_HOTELS.map(h => `
+    <div class="bg-white rounded-3xl p-4 border-2 ${state.hotelId === h.id ? 'border-sky-500 shadow-md' : 'border-slate-200 shadow-sm'} space-y-2.5 flex flex-col justify-between">
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-black bg-sky-100 text-sky-800 px-2.5 py-1 rounded-full">${h.dates}</span>
+          <span class="text-xs font-bold text-slate-500">${h.area}</span>
+        </div>
+        <h3 class="text-base font-black text-slate-900 leading-snug">${h.name}</h3>
+        <p class="text-xs text-slate-500 font-medium">${h.enName}</p>
+        <p class="text-xs font-bold text-slate-700">📍 ${h.address}</p>
+        <p class="text-xs font-bold text-teal-700">🕒 ${h.checkInfo}</p>
+        <div class="grid grid-cols-1 gap-1.5 pt-1">
+          <div class="flex items-center justify-between bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200">
+            <span class="font-mono text-xs font-black">TEL: ${h.phone}</span>
+            <button onclick="copyToClipboard('${h.phone}','飯店電話')" class="px-2 py-0.5 bg-sky-600 text-white rounded-lg text-xs font-black">複製</button>
+          </div>
+          <div class="flex items-center justify-between bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200">
+            <span class="font-mono text-xs font-black">MC: ${h.mapcode}</span>
+            <button onclick="copyToClipboard('${h.mapcode}','飯店MapCode')" class="px-2 py-0.5 bg-indigo-600 text-white rounded-lg text-xs font-black">複製</button>
+          </div>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-2.5 text-xs text-amber-950 font-medium leading-relaxed">
+          💡 ${h.tips}
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button onclick="setBaseHotelAndExplore('${h.id}')" class="py-2 rounded-xl bg-sky-600 text-white text-xs font-black active:scale-95">查周邊景點</button>
+        <a href="${getMapUrl(h.enName + ' ' + h.address, h.lat, h.lng)}" target="_blank" rel="noopener" class="py-2 rounded-xl bg-emerald-600 text-white text-xs font-black text-center">Google 導航</a>
+      </div>
+    </div>
+  `).join('');
+}
+
+function setBaseHotelAndExplore(id) {
+  switchHotel(id);
+  state.sort = 'distance_asc';
+  document.getElementById('sort-selector').value = 'distance_asc';
+  switchMainTab('explore');
+}
+
+function renderDayPills() {
+  const list = [{ key: 'all', label: '全部 6 天' }, ...ITINERARY_DAYS.map(d => ({ key: String(d.day), label: `D${d.day} ${d.date.replace(' ','')}` }))];
+  document.getElementById('day-filter-pills').innerHTML = list.map(item => `
+    <button onclick="selectDay('${item.key}')" class="flex-shrink-0 px-3.5 py-2 rounded-2xl text-sm font-black transition ${state.selectedDay === item.key ? 'bg-sky-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700'}">
+      ${item.label}
+    </button>
+  `).join('');
+}
+function selectDay(key) { state.selectedDay = key; renderDayPills(); renderItinerary(); }
+function toggleMustOnly() {
+  state.mustOnly = !state.mustOnly;
+  const btn = document.getElementById('must-only-btn');
+  btn.textContent = state.mustOnly ? '🌟 僅看必去核心點' : '🌟 顯示全部站點';
+  btn.className = state.mustOnly
+    ? 'px-3 py-1 rounded-xl text-xs font-black bg-emerald-600 text-white shadow-sm active:scale-95'
+    : 'px-3 py-1 rounded-xl text-xs font-black bg-emerald-50 text-emerald-800 border border-emerald-300 active:scale-95';
+  renderItinerary();
+}
+
+const STOP_BADGE = {
+  move: { bg: 'bg-slate-200 text-slate-800', icon: '🚗' },
+  hotel: { bg: 'bg-sky-100 text-sky-900', icon: '🏨' },
+  spot: { bg: 'bg-indigo-100 text-indigo-900', icon: '📸' },
+  food: { bg: 'bg-rose-100 text-rose-900', icon: '🍜' },
+  shop: { bg: 'bg-emerald-100 text-emerald-900', icon: '🛍️' }
+};
+const FAMILY_BADGE = {
+  must:    { text: '🌟 必去推薦', cls: 'bg-emerald-100 text-emerald-900 border border-emerald-300' },
+  queue:   { text: '⏳ 易排隊', cls: 'bg-amber-100 text-amber-900 border border-amber-300' },
+  caution: { text: '⚠️ 長輩/小孩注意', cls: 'bg-orange-100 text-orange-900 border border-orange-300' },
+  skip:    { text: '✂️ 建議刪減/分流', cls: 'bg-rose-100 text-rose-900 border border-rose-300' }
+};
+
+function renderItinerary() {
+  const days = state.selectedDay === 'all' ? ITINERARY_DAYS : ITINERARY_DAYS.filter(d => String(d.day) === state.selectedDay);
+  document.getElementById('itinerary-container').innerHTML = days.map(d => {
+    const hotel = MY_HOTELS.find(h => h.id === d.hotelId);
+    const visibleStops = state.mustOnly ? d.stops.filter(s => (s.badges || []).includes('must')) : d.stops;
+    return `
+      <article class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-gradient-to-r from-sky-700 to-teal-600 p-4 text-white space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="bg-white/25 px-3 py-0.5 rounded-full text-xs font-black">DAY ${d.day}｜${d.date}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-black ${d.paceCls}">${d.pace}</span>
+          </div>
+          <h3 class="text-lg font-black leading-snug">${d.title}</h3>
+          <div class="text-xs font-bold text-sky-100">🏨 住宿：${hotel ? hotel.name : ''}</div>
+          <div class="text-xs bg-black/20 rounded-xl px-3 py-2 font-medium leading-relaxed">
+            🧭 <strong>推薦順暢動線：</strong>${d.routeFlow}
+          </div>
+        </div>
+
+        <div class="p-4 space-y-4">
+          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3 text-sm text-sky-950 font-bold leading-relaxed">
+            ${d.pdfFix}
+          </div>
+
+          <div class="space-y-3.5">
+            ${visibleStops.map(s => {
+              const b = STOP_BADGE[s.type] || STOP_BADGE.spot;
+              const linked = s.placeId ? PLACES.find(p => p.id === s.placeId) : null;
+              const isSkip = (s.badges || []).includes('skip');
+              return `
+                <div class="flex gap-3 items-start pb-3.5 border-b border-slate-100 last:border-b-0 last:pb-0 ${isSkip ? 'opacity-85 bg-rose-50/40 -mx-2 px-2 py-2 rounded-2xl' : ''}">
+                  <div class="w-[62px] flex-shrink-0 text-center pt-0.5">
+                    <div class="font-mono font-black text-sm text-sky-700">${s.time}</div>
+                    <div class="text-[11px] font-bold text-slate-400 mt-0.5">${s.stay}</div>
+                  </div>
+                  <div class="flex-1 min-w-0 space-y-1.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="px-2 py-0.5 rounded-lg text-xs font-black ${b.bg}">${b.icon}</span>
+                      <span class="font-black text-base text-slate-900 leading-snug">${s.name}</span>
+                    </div>
+                    <!-- 長輩小孩適合度標籤 -->
+                    ${s.badges && s.badges.length ? `
+                      <div class="flex flex-wrap gap-1">
+                        ${s.badges.map(k => FAMILY_BADGE[k] ? `<span class="px-2 py-0.5 rounded-lg text-[11px] font-black ${FAMILY_BADGE[k].cls}">${FAMILY_BADGE[k].text}</span>` : '').join('')}
+                      </div>
+                    ` : ''}
+                    ${s.familyTip ? `
+                      <div class="text-xs font-bold leading-relaxed px-2.5 py-2 rounded-xl ${isSkip ? 'bg-rose-100/80 text-rose-950' : 'bg-emerald-50 text-emerald-950 border border-emerald-200'}">
+                        ${s.familyTip}
+                      </div>
+                    ` : ''}
+                    <p class="text-sm text-slate-700 leading-relaxed">${s.note}</p>
+                    ${linked ? `
+                      <div class="flex flex-wrap gap-1.5 pt-0.5">
+                        <button onclick="openCrowdModal('${linked.id}')" class="px-3 py-1.5 rounded-xl bg-rose-100 text-rose-900 text-xs font-black active:scale-95">
+                          📡 查即時人潮
+                        </button>
+                        <button onclick="jumpToPlace('${linked.id}')" class="px-3 py-1.5 rounded-xl bg-sky-100 text-sky-900 text-xs font-black active:scale-95">
+                          🔍 評論/MapCode
+                        </button>
+                        <a href="${getMapUrl(linked.jp + ' ' + linked.address, linked.lat, linked.lng)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-900 text-xs font-black">
+                          📍 導航
+                        </a>
+                        ${linked.bookUrl ? `<a href="${linked.bookUrl}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-900 text-xs font-black">📅 訂位</a>` : ''}
+                      </div>
+                    ` : ''}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-3.5 space-y-1">
+            <div class="text-sm font-black text-indigo-900">☔ Day ${d.day} 雨備景點方案</div>
+            <p class="text-sm text-slate-800 leading-relaxed font-medium">${d.rainPlan}</p>
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 space-y-1.5">
+            <div class="text-sm font-black text-amber-900">⚠️ Day ${d.day} 注意事項</div>
+            <ul class="list-disc pl-5 text-sm text-slate-800 space-y-1 leading-relaxed font-medium">
+              ${d.warnings.map(w => `<li>${w}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+function jumpToPlace(placeId) {
+  resetAllFilters(false);
+  switchMainTab('explore');
+  setTimeout(() => {
+    const el = document.getElementById(`card-${placeId}`);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.classList.remove('card-highlight'); void el.offsetWidth; el.classList.add('card-highlight');
+    }
+  }, 120);
+}
+
+/* ==========================================================================
+   11. 住宿選擇器 & 自訂座標
+   ========================================================================== */
+function renderHotelControls() {
+  const all = getAllHotels();
+  const cur = getCurrentHotel();
+  document.getElementById('hotel-selector').innerHTML = all.map(h =>
+    `<option value="${h.id}" ${h.id === cur.id ? 'selected' : ''}>${h.name} (${h.area})</option>`
+  ).join('');
+  document.getElementById('hotel-area-display').textContent = `區域：${cur.area}`;
+  document.getElementById('hotel-coords-display').textContent = `${cur.lat.toFixed(4)}, ${cur.lng.toFixed(4)}`;
+  document.getElementById('hotel-quick-chips').innerHTML = MY_HOTELS.map(h => `
+    <button onclick="switchHotel('${h.id}')" class="px-3 py-1.5 rounded-xl text-xs font-black transition active:scale-95 ${cur.id === h.id ? 'bg-white text-sky-700 shadow-sm' : 'bg-white/20 text-white border border-white/30'}">
+      🏨 ${h.shortName}
+    </button>
+  `).join('');
+}
+function switchHotel(id) {
+  state.hotelId = id; localStorage.setItem('oki_hotel_id', id);
+  renderHotelControls(); renderMyHotels(); renderCards();
+  showToast(`📍 已切換測距基準：${getCurrentHotel().name}`);
+}
+function openCustomHotelModal() { document.getElementById('custom-hotel-modal').classList.remove('hidden'); }
+function closeCustomHotelModal() { document.getElementById('custom-hotel-modal').classList.add('hidden'); }
+function saveCustomHotel() {
+  const name = document.getElementById('custom-hotel-name').value.trim();
+  const lat = parseFloat(document.getElementById('custom-hotel-lat').value);
+  const lng = parseFloat(document.getElementById('custom-hotel-lng').value);
+  if (!name || isNaN(lat) || isNaN(lng)) { showToast('⚠️ 請輸入完整名稱與有效經緯度'); return; }
+  const newH = { id: 'custom_' + Date.now(), name, area: '自訂座標', lat, lng };
+  state.customHotels.push(newH);
+  localStorage.setItem('oki_custom_hotels', JSON.stringify(state.customHotels));
+  closeCustomHotelModal(); switchHotel(newH.id);
+}
+
+/* ==========================================================================
+   12. 篩選、排序 & 渲染 55 處景點卡片（含按需查即時人潮按鈕）
+   ========================================================================== */
+function getFilteredPlaces() {
+  const cur = getCurrentHotel();
+  const q = state.search.trim().toLowerCase();
+  return PLACES.map(p => ({ ...p, dist: calcDistanceKm(cur.lat, cur.lng, p.lat, p.lng) }))
+    .filter(p => {
+      if (state.onlyBookmarks && !state.bookmarks.includes(p.id)) return false;
+      if (state.category !== 'all' && p.cat !== state.category) return false;
+      if (state.region !== 'all' && p.reg !== state.region) return false;
+      if (state.topic && !p.tags.includes(state.topic)) return false;
+      if (q) {
+        const hay = `${p.name} ${p.jp} ${p.address} ${p.hours} ${p.tags.join(' ')} ${p.pros.join(' ')} ${p.cons.join(' ')}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    })
+    .sort((a, b) => {
+      if (state.sort === 'rating_desc') return b.rating - a.rating || b.reviews - a.reviews;
+      if (state.sort === 'review_desc') return b.reviews - a.reviews;
+      return a.dist - b.dist;
+    });
+}
+function setCategoryFilter(cat) {
+  state.category = cat;
+  document.querySelectorAll('.category-pill').forEach(btn => {
+    btn.className = btn.dataset.cat === cat
+      ? 'category-pill px-3 py-2.5 rounded-2xl text-sm font-black bg-sky-600 text-white shadow-sm'
+      : 'category-pill px-3 py-2.5 rounded-2xl text-sm font-bold bg-slate-100 text-slate-700';
+  });
+  renderCards();
+}
+function setRegionFilter(reg) {
+  state.region = reg;
+  document.querySelectorAll('.region-pill').forEach(btn => {
+    btn.className = btn.dataset.reg === reg
+      ? 'region-pill flex-shrink-0 px-3.5 py-2 rounded-xl text-sm font-black bg-slate-800 text-white'
+      : 'region-pill flex-shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700';
+  });
+  renderCards();
+}
+function toggleTopicTag(tag) {
+  state.topic = state.topic === tag ? '' : tag;
+  document.querySelectorAll('.topic-pill').forEach(btn => {
+    const active = btn.dataset.topic === state.topic;
+    btn.classList.toggle('ring-2', active); btn.classList.toggle('ring-slate-900', active); btn.classList.toggle('scale-105', active);
+  });
+  renderCards();
+}
+function handleSearch(val) {
+  state.search = val;
+  document.getElementById('clear-search-btn').classList.toggle('hidden', !val);
+  renderCards();
+}
+function clearSearch() { document.getElementById('search-input').value = ''; handleSearch(''); }
+function handleSortChange(val) { state.sort = val; renderCards(); }
+function resetAllFilters(shouldRender = true) {
+  state.category = 'all'; state.region = 'all'; state.topic = ''; state.search = ''; state.onlyBookmarks = false;
+  document.getElementById('search-input').value = '';
+  document.getElementById('clear-search-btn').classList.add('hidden');
+  document.querySelectorAll('.topic-pill').forEach(b => b.classList.remove('ring-2','ring-slate-900','scale-105'));
+  setCategoryFilter('all'); setRegionFilter('all');
+  if (shouldRender) renderCards();
+}
+function toggleBookmark(id) {
+  const idx = state.bookmarks.indexOf(id);
+  if (idx >= 0) { state.bookmarks.splice(idx, 1); showToast('已從口袋名單移除'); }
+  else { state.bookmarks.push(id); showToast('❤️ 已加入口袋名單'); }
+  localStorage.setItem('oki_bookmarks', JSON.stringify(state.bookmarks));
+  updateBookmarkBadge(); renderCards();
+}
+function updateBookmarkBadge() { document.getElementById('bookmark-badge').textContent = state.bookmarks.length; }
+
+const CAT_META = {
+  spot: { label: '📸 景點', cls: 'bg-indigo-100 text-indigo-800' },
+  food: { label: '🍜 餐廳', cls: 'bg-rose-100 text-rose-800' },
+  shop: { label: '🛍️ 購物', cls: 'bg-emerald-100 text-emerald-800' }
+};
+const REG_NAME = { north: '北部', central: '中部', naha: '那霸', south: '南部' };
+
+function renderCards() {
+  const list = getFilteredPlaces();
+  const grid = document.getElementById('cards-grid');
+  const empty = document.getElementById('empty-state');
+  document.getElementById('results-count').textContent = `${list.length} 處`;
+  document.getElementById('list-title').textContent = state.onlyBookmarks ? '❤️ 我的口袋名單' : '推薦地點一覽';
+  const hasFilter = state.category !== 'all' || state.region !== 'all' || state.topic || state.search || state.onlyBookmarks;
+  document.getElementById('reset-inline-btn').classList.toggle('hidden', !hasFilter);
+
+  if (!list.length) {
+    grid.innerHTML = ''; empty.classList.remove('hidden'); empty.classList.add('flex'); return;
+  }
+  empty.classList.add('hidden'); empty.classList.remove('flex');
+
+  grid.innerHTML = list.map(p => {
+    const cm = CAT_META[p.cat];
+    const saved = state.bookmarks.includes(p.id);
+    const stars = '★'.repeat(Math.floor(p.rating)) + (p.rating % 1 >= 0.5 ? '½' : '');
+    const crowd = getCrowdInfo(p);
+    return `
+      <article id="card-${p.id}" class="bg-white rounded-3xl p-4 border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-3 transition">
+        <div class="space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-0.5 rounded-lg text-xs font-black ${cm.cls}">${cm.label}</span>
+              <span class="px-2 py-0.5 rounded-lg text-xs font-black bg-slate-100 text-slate-700">${REG_NAME[p.reg]}</span>
+              ${p.tags.includes('PDF行程') ? '<span class="px-2 py-0.5 rounded-lg text-xs font-black bg-sky-100 text-sky-800">📄PDF</span>' : ''}
+              ${p.tags.includes('賞櫻') ? '<span class="px-2 py-0.5 rounded-lg text-xs font-black bg-pink-100 text-pink-700">🌸賞櫻</span>' : ''}
+              ${p.tags.includes('9大4小') ? '<span class="px-2 py-0.5 rounded-lg text-xs font-black bg-amber-100 text-amber-800">👨‍👩‍👧‍👦團體</span>' : ''}
+              ${p.tags.includes('運動用品') ? '<span class="px-2 py-0.5 rounded-lg text-xs font-black bg-emerald-100 text-emerald-800">👟運動</span>' : ''}
+              ${p.tags.includes('雨備') ? '<span class="px-2 py-0.5 rounded-lg text-xs font-black bg-indigo-50 text-indigo-700">☔雨備</span>' : ''}
+            </div>
+            <button onclick="toggleBookmark('${p.id}')" class="w-9 h-9 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center flex-shrink-0 active:scale-90">
+              <i class="fa-${saved ? 'solid text-rose-500' : 'regular text-slate-400'} fa-heart text-base"></i>
+            </button>
+          </div>
+
+          <div>
+            <h4 class="text-lg font-black text-slate-900 leading-snug">${p.name}</h4>
+            <p class="text-xs text-slate-500 font-medium">${p.jp}</p>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 bg-sky-50 border border-sky-100 rounded-2xl px-3 py-2">
+            <div class="flex items-center gap-1.5">
+              <span class="text-amber-500 font-black text-sm">${stars}</span>
+              <span class="font-black text-base text-slate-900">${p.rating.toFixed(1)}</span>
+              <span class="text-xs text-slate-500 font-bold">(${p.reviews.toLocaleString()})</span>
+            </div>
+            <div class="text-right">
+              <span class="text-sm font-black text-sky-700">${p.dist.toFixed(1)} km</span>
+              <span class="text-xs font-bold text-slate-500 block">約車程 ${estimateDriveMin(p.dist)}</span>
+            </div>
+          </div>
+
+          <!-- 離線當下人潮預估＋按需查詢鈕 -->
+          <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-2xl px-3 py-2">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="text-xs font-black text-slate-500">預估：</span>
+              <span class="px-2 py-0.5 rounded-full text-xs font-black ${crowd.badge.cls} truncate">${crowd.badge.label}</span>
+            </div>
+            <button onclick="openCrowdModal('${p.id}')" class="px-2.5 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-black flex-shrink-0 active:scale-95">
+              📡 查即時人潮
+            </button>
+          </div>
+
+          <div class="text-xs space-y-1 font-bold text-slate-700">
+            <p>🕒 ${p.hours}</p>
+            ${p.seating ? `<p class="text-amber-800">🪑 ${p.seating}</p>` : ''}
+            ${p.price ? `<p class="text-teal-700">🎫 ${p.price}</p>` : ''}
+            <p class="text-slate-600 font-medium">📍 ${p.address}</p>
+          </div>
+
+          <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-3 space-y-1">
+            <div class="text-xs font-black text-emerald-800">👍 綜合好評亮點</div>
+            <ul class="text-sm text-slate-800 space-y-1 leading-snug">
+              ${p.pros.map(t => `<li>• ${t}</li>`).join('')}
+            </ul>
+          </div>
+
+          <div class="bg-rose-50/80 border border-rose-200 rounded-2xl p-3 space-y-1">
+            <div class="text-xs font-black text-rose-800">⚠️ 負評與排雷提醒</div>
+            <ul class="text-sm text-slate-800 space-y-1 leading-snug">
+              ${p.cons.map(t => `<li>• ${t}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+
+        <div class="space-y-2 pt-2 border-t border-slate-100">
+          ${p.mapcode ? `
+            <div class="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
+              <span class="font-mono text-sm font-black text-slate-900">MC: ${p.mapcode}</span>
+              <button onclick="copyToClipboard('${p.mapcode}','MapCode')" class="px-2.5 py-1 bg-indigo-600 text-white rounded-lg text-xs font-black active:scale-95">複製</button>
+            </div>
+          ` : ''}
+          ${p.phone ? `
+            <div class="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
+              <span class="font-mono text-sm font-black text-slate-900">TEL: ${p.phone}</span>
+              <button onclick="copyToClipboard('${p.phone.replace(/-/g,'')}','電話')" class="px-2.5 py-1 bg-sky-600 text-white rounded-lg text-xs font-black active:scale-95">複製</button>
+            </div>
+          ` : ''}
+          <div class="grid ${p.bookUrl ? 'grid-cols-2' : 'grid-cols-1'} gap-2">
+            <a href="${getMapUrl(p.jp + ' ' + p.address, p.lat, p.lng)}" target="_blank" rel="noopener" class="py-2.5 rounded-xl bg-sky-600 text-white text-sm font-black text-center active:scale-95">
+              🗺️ Google Map
+            </a>
+            ${p.bookUrl ? `
+              <a href="${p.bookUrl}" target="_blank" rel="noopener" class="py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-black text-center active:scale-95">
+                📅 官網 / 訂位
+              </a>
+            ` : ''}
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+/* ==========================================================================
+   13. 命運決策大輪盤
+   ========================================================================== */
+function openWheelModal() { document.getElementById('wheel-modal').classList.remove('hidden'); loadWheelPreset('current'); }
+function openWheelWithCurrentList() { openWheelModal(); }
+function closeWheelModal() { document.getElementById('wheel-modal').classList.add('hidden'); }
+function loadWheelPreset(mode) {
+  if (isSpinning) return;
+  const cur = getCurrentHotel();
+  const withDist = PLACES.map(p => ({ ...p, dist: calcDistanceKm(cur.lat, cur.lng, p.lat, p.lng) }));
+  let list = [], label = '';
+  if (mode === 'current') { list = getFilteredPlaces(); label = '來源：目前篩選清單'; }
+  else if (mode === 'near15') { list = withDist.filter(p => p.dist <= 15); label = `來源：距「${cur.name}」15km 內`; }
+  else if (mode === 'groupfood') { list = withDist.filter(p => p.cat === 'food' && p.tags.includes('9大4小')); label = '來源：13人團體內用餐廳'; }
+  else if (mode === 'pdf') { list = withDist.filter(p => p.tags.includes('PDF行程')); label = '來源：去趣 PDF 行程清單'; }
+  else if (mode === 'shop') { list = withDist.filter(p => p.cat === 'shop'); label = '來源：購物商場 / 運動用品'; }
+  else if (mode === 'rain') { list = withDist.filter(p => p.tags.includes('雨備')); label = '來源：雨備室內好去處'; }
+
+  if (!list.length) { showToast('⚠️ 此條件無地點，已改載入全島清單'); list = withDist; label = '來源：全島隨機抽樣'; }
+  if (list.length > 12) { list = [...list].sort(() => Math.random() - 0.5).slice(0, 12); label += '（隨機精選12項）'; }
+  wheelItems = list;
+  document.getElementById('wheel-source-label').textContent = label;
+  document.getElementById('wheel-count-info').textContent = `目前轉盤共有 ${wheelItems.length} 個候選地點`;
+  document.getElementById('wheel-result-box').classList.add('hidden');
+  drawWheel();
+}
+function drawWheel() {
+  const canvas = document.getElementById('wheel-canvas');
+  if (!canvas) return;
+  const size = Math.max(260, canvas.clientWidth || 320);
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = size * dpr; canvas.height = size * dpr;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+  const cx = size / 2, cy = size / 2, r = size / 2 - 2;
+  const n = wheelItems.length; if (!n) return;
+  const arc = (2 * Math.PI) / n;
+
+  ctx.clearRect(0, 0, size, size);
+  for (let i = 0; i < n; i++) {
+    const start = wheelAngle + i * arc, end = start + arc;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, start, end); ctx.closePath();
+    ctx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length]; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = '#ffffff'; ctx.stroke();
+
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(start + arc / 2);
+    ctx.textAlign = 'right'; ctx.fillStyle = '#ffffff';
+    ctx.font = `900 ${n <= 6 ? 14 : n <= 9 ? 12 : 11}px "Noto Sans TC", sans-serif`;
+    const shortTxt = wheelItems[i].name.replace(/沖繩|國際通店|本店/g,'').slice(0, 7);
+    ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 3;
+    ctx.fillText(shortTxt, r - 12, 4); ctx.restore();
+  }
+  ctx.beginPath(); ctx.arc(cx, cy, 20, 0, 2 * Math.PI);
+  ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = '#0f172a'; ctx.stroke();
+}
+function spinWheel() {
+  if (isSpinning || wheelItems.length < 1) return;
+  isSpinning = true;
+  document.getElementById('spin-btn').disabled = true;
+  document.getElementById('spin-btn').textContent = '轉動中...';
+  document.getElementById('wheel-result-box').classList.add('hidden');
+
+  const startAngle = wheelAngle, extraSpin = (5 + Math.random() * 4) * 2 * Math.PI;
+  const duration = 3800, startTime = performance.now(), arc = (2 * Math.PI) / wheelItems.length;
+  let lastSlice = -1;
+
+  function frame(now) {
+    const t = Math.min((now - startTime) / duration, 1);
+    wheelAngle = startAngle + extraSpin * (1 - Math.pow(1 - t, 3.6));
+    drawWheel();
+    const norm = ((-Math.PI / 2 - wheelAngle) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
+    const slice = Math.floor(norm / arc) % wheelItems.length;
+    if (slice !== lastSlice) { playTickSound(); lastSlice = slice; }
+    if (t < 1) requestAnimationFrame(frame);
+    else {
+      isSpinning = false;
+      document.getElementById('spin-btn').disabled = false;
+      document.getElementById('spin-btn').textContent = '🎲 再轉一次！';
+      currentWinner = wheelItems[slice]; playWinSound();
+      document.getElementById('wheel-result-name').textContent = currentWinner.name;
+      document.getElementById('wheel-result-meta').textContent = `⭐ ${currentWinner.rating.toFixed(1)}｜距住宿 ${currentWinner.dist.toFixed(1)} km（約 ${estimateDriveMin(currentWinner.dist)}）`;
+      document.getElementById('wheel-result-hours').textContent = `🕒 ${currentWinner.hours}`;
+      document.getElementById('wheel-result-map').href = getMapUrl(currentWinner.jp + ' ' + currentWinner.address, currentWinner.lat, currentWinner.lng);
+      document.getElementById('wheel-result-box').classList.remove('hidden');
+    }
+  }
+  requestAnimationFrame(frame);
+}
+function goToWinnerCard() { if (!currentWinner) return; closeWheelModal(); jumpToPlace(currentWinner.id); }
+
+/* ==========================================================================
+   14. 退稅計算機 & 檢核表
+   ========================================================================== */
+function setTaxAmount(v) { document.getElementById('tax-input-amount').value = v; calculateTaxRefund(); }
+function setTaxRate(r) {
+  state.taxRate = r;
+  document.getElementById('tax-rate-10').className = r === 0.10 ? 'py-2 rounded-xl text-sm font-black bg-sky-600 text-white' : 'py-2 rounded-xl text-sm font-black bg-slate-100 text-slate-700';
+  document.getElementById('tax-rate-8').className = r === 0.08 ? 'py-2 rounded-xl text-sm font-black bg-sky-600 text-white' : 'py-2 rounded-xl text-sm font-black bg-slate-100 text-slate-700';
+  calculateTaxRefund();
+}
+function setTaxFeeRate(f) {
+  state.taxFeeRate = f;
+  [25, 35, 45].forEach(k => {
+    document.getElementById(`tax-fee-${k}`).className = Math.round(f * 1000) === k ? 'py-2 rounded-xl text-xs font-black bg-amber-500 text-white' : 'py-2 rounded-xl text-xs font-black bg-slate-100 text-slate-700';
+  });
+  calculateTaxRefund();
+}
+function calculateTaxRefund() {
+  const incl = Math.max(0, parseFloat(document.getElementById('tax-input-amount').value) || 0);
+  const excl = Math.round(incl / (1 + state.taxRate));
+  const grossTax = incl - excl;
+  const fee = Math.round(incl * state.taxFeeRate);
+  const cash = excl >= 5000 ? Math.max(0, Math.floor((grossTax - fee) / 100) * 100) : 0;
+  document.getElementById('tax-threshold-warning').classList.toggle('hidden', excl >= 5000 || incl === 0);
+  document.getElementById('tax-out-excl').textContent = `¥${excl.toLocaleString()}`;
+  document.getElementById('tax-out-gross').textContent = `¥${grossTax.toLocaleString()}`;
+  document.getElementById('tax-out-fee').textContent = `- ¥${fee.toLocaleString()}`;
+  document.getElementById('tax-out-cash').textContent = `¥${cash.toLocaleString()}`;
+}
+function renderTaxChecklist() {
+  document.getElementById('tax-checklist-container').innerHTML = TAX_CHECKLIST.map(g => `
+    <div class="space-y-1.5">
+      <div class="text-sm font-black text-sky-800">${g.stage}</div>
+      ${g.items.map(it => {
+        const checked = !!state.taxChecks[it.id];
+        return `
+          <label class="flex items-start gap-3 p-3 rounded-2xl border cursor-pointer transition ${checked ? 'bg-emerald-50 border-emerald-300 text-slate-500 line-through' : 'bg-slate-50 border-slate-200 text-slate-800'}">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleTaxCheck('${it.id}')" class="w-5 h-5 mt-0.5 accent-emerald-600 flex-shrink-0" />
+            <span class="text-sm font-medium leading-snug">${it.text}</span>
+          </label>
+        `;
+      }).join('')}
+    </div>
+  `).join('');
+}
+function toggleTaxCheck(id) {
+  state.taxChecks[id] = !state.taxChecks[id];
+  localStorage.setItem('oki_tax_checks', JSON.stringify(state.taxChecks));
+  renderTaxChecklist();
+}
+function resetTaxChecks() {
+  state.taxChecks = {}; localStorage.setItem('oki_tax_checks', '{}');
+  renderTaxChecklist(); showToast('已清除所有退稅勾選');
+}
+
+/* ==========================================================================
+   15. 初始化
+   ========================================================================== */
+window.addEventListener('resize', () => {
+  if (!document.getElementById('wheel-modal').classList.contains('hidden')) drawWheel();
+});
+window.onload = function () {
+  applyFontMode();
+  updateBookmarkBadge();
+  renderMyHotels();
+  renderDayPills();
+  renderItinerary();
+  renderHotelControls();
+  renderCards();
+  calculateTaxRefund();
+  renderTaxChecklist();
+};
+</script>
+</body>
+</html>
